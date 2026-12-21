@@ -43,7 +43,8 @@ try {
   }
   browser = await chromium.launch();
   const page = await browser.newPage();
-  page.setDefaultTimeout(12000);
+  // Headless runners can render the 3D plan selector in software.
+  page.setDefaultTimeout(process.env.GITHUB_ACTIONS === "true" ? 45000 : 12000);
   page.on("pageerror", console.error);
   const button = (name) => page.getByRole("button", { name, exact: true });
   const field = (name) => page.getByLabel(name, { exact: true });
@@ -262,6 +263,7 @@ try {
         "https://atlasbr.top/planos?plano=player",
       );
       await selected.press("Home");
+      await page.getByRole("radio", { name: "Gratuito", checked: true }).waitFor();
       await offer.getByRole("button", { name: "Começar grátis" }).click();
       await page
         .getByRole("dialog")
