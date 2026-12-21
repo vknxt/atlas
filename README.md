@@ -10,6 +10,7 @@
 
 <p align="center">
   <a href="https://atlas.rede.wine/"><strong>Abrir o Atlas</strong></a> &nbsp;·&nbsp;
+  <a href="#atlas-em-movimento">Ver demonstração</a> &nbsp;·&nbsp;
   <a href="#primeiros-passos">Instalar</a> &nbsp;·&nbsp;
   <a href="docs/guia.md">Guia de uso</a> &nbsp;·&nbsp;
   <a href="#documentação">Documentação</a>
@@ -22,13 +23,40 @@
   <img src="https://img.shields.io/badge/Node.js-24%20%7C%2026-13716E?style=flat" alt="Node.js 24 ou 26">
 </p>
 
-## Experimente com um contrato
+## Atlas em movimento
 
-Abra o [chat](https://atlas.rede.wine/chat) e selecione **Ver conversa de exemplo** para conhecer a interface. Para testar o editor, abra a [minuta de exemplo](https://atlas.rede.wine/#minuta) e escolha **Editar esta minuta**. No exemplo de locação, revise a cláusula de multa, preencha os campos destacados e exporte a revisão em Word.
+Veja onde conferir as fontes de uma resposta e como levar uma minuta do editor para o Word.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/imagens/chat.webp">
+    <img src="docs/videos/atlas.webp" alt="No chat, o cursor abre a conversa de exemplo e destaca os links das fontes. No editor, dois campos da minuta são preenchidos e o cursor aponta para Exportar Word." width="100%">
+  </picture>
+</p>
+
+<p align="center">
+  <a href="https://github.com/vknxt/atlas/raw/refs/heads/main/docs/videos/chat.mp4"><strong>↓ Da pergunta às fontes</strong></a>
+  &nbsp;&nbsp;·&nbsp;&nbsp;
+  <a href="https://github.com/vknxt/atlas/raw/refs/heads/main/docs/videos/minuta.mp4"><strong>↓ Da minuta ao Word</strong></a>
+  <br>
+  <sub>Dois vídeos sem áudio em MP4 · Full HD · 7,2 segundos cada</sub>
+</p>
+
+### Experimente no navegador
+
+1. **Confira uma resposta.** Abra o [chat](https://atlas.rede.wine/chat), escolha **Ver conversa de exemplo** e localize os links do Meu INSS e do Conselho de Recursos abaixo da resposta.
+2. **Revise um contrato.** Abra a [minuta de exemplo](https://atlas.rede.wine/#minuta), selecione **Editar esta minuta** e substitua os campos destacados por dados fictícios. Escolha **Exportar Word** para baixar a revisão.
+
+<details>
+<summary><strong>Ver as telas sem animação</strong></summary>
 
 | Chat e ferramentas | Editor de documentos |
 | :---: | :---: |
 | [![Chat do Atlas com atalhos para minuta, cartões e comparação de versões](docs/imagens/chat.webp)](docs/imagens/chat.webp) | [![Editor de uma ação revisional com painel de documentos e exportação](docs/imagens/editor.webp)](docs/imagens/editor.webp) |
+
+</details>
+
+## Outras ferramentas
 
 - **Pesquisa documental** — localize trechos em PDF com texto, TXT e Markdown e confira o contexto no original.
 - **Rotina jurídica** — organize projetos, histórico, processos e prazos cadastrados manualmente.
