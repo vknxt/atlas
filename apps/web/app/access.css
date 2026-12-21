@@ -1,0 +1,282 @@
+/* A shared horizon for both account forms. */
+.atlas-modal.access {
+  --sky-top: #d2e6ff;
+  --sky-horizon: #fbfdff;
+  --sun: #fffdf0;
+  --sun-halo: #fff8ceaa;
+  --land: #fff;
+  width: 888px;
+  background: var(--paper);
+}
+[data-atlas-night] .atlas-modal.access {
+  --sky-top: #091834;
+  --sky-horizon: #204c7e;
+  --sun: #eff6ff;
+  --sun-halo: #92c6ff59;
+  --land: #75a4dd;
+}
+.access .access-layout .access-art {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 40px 34px;
+  background: linear-gradient(165deg, var(--sky-top), var(--sky-horizon) 72%);
+}
+.access-art::after,
+.access-art::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+}
+.access-art::after {
+  inset: 41% -14% -2%;
+  background: var(--atlas-serra) center bottom / cover no-repeat var(--land);
+  background-blend-mode: multiply;
+  mask-image: linear-gradient(transparent 18%, #0004 50%, black 84%);
+}
+.access-art::before {
+  width: 68px;
+  aspect-ratio: 1;
+  right: 18%;
+  top: 56%;
+  z-index: 0;
+  border-radius: 50%;
+  background: var(--sun);
+  box-shadow:
+    0 0 32px 16px var(--sun-halo),
+    0 0 88px 38px var(--sun-halo);
+}
+.access .access-art .logo,
+.access .access-art .access-line {
+  color: var(--ink);
+}
+.access .access-art .logo svg,
+.access .access-line em {
+  color: var(--blue);
+}
+.atlas-modal.access .access-line {
+  margin-top: clamp(44px, 7svh, 74px);
+  font-size: clamp(37px, 5vw, 49px);
+  max-width: none;
+  letter-spacing: -0.055em;
+}
+.access .access-main {
+  min-width: 0;
+  padding: 52px 46px 30px;
+}
+.access .access-main > p {
+  text-wrap: pretty;
+}
+.access .access-main form {
+  margin-top: 24px;
+  gap: 17px;
+}
+.access .access-layout .dismiss {
+  z-index: 1;
+  background: var(--bg);
+  color: var(--muted);
+  border: 1px solid var(--border);
+}
+.access .access-layout .dismiss:hover {
+  color: var(--ink);
+  background: var(--accent);
+}
+.access .with-icon {
+  background: color-mix(in srgb, var(--bg) 62%, var(--paper));
+  border-radius: 15px;
+}
+.access .with-icon input:not([type="checkbox"]) {
+  background: transparent;
+  min-height: 48px;
+}
+.access .with-icon:focus-within {
+  background: var(--paper);
+  border-color: var(--blue);
+  color: var(--blue);
+}
+.access .access-field small {
+  flex-wrap: wrap;
+  font-size: 13px;
+  gap: 5px;
+}
+.access-length {
+  flex: 1 0 52px;
+  max-width: 88px;
+  margin-left: auto;
+  background: var(--border);
+  height: 4px;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.access-length span {
+  display: block;
+  height: 100%;
+  transform-origin: left;
+  background: var(--blue);
+}
+.valid .access-length span {
+  background: currentColor;
+}
+.access .access-main .access-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: -2px auto 0;
+  max-width: 44ch;
+  line-height: 1.45;
+  text-align: left;
+}
+.access-note svg {
+  width: 17px;
+  height: 17px;
+  flex: none;
+  margin-top: 1px;
+}
+.access .access-switch {
+  margin-top: 18px;
+  padding-top: 10px;
+  flex-wrap: wrap;
+}
+.access .access-switch button {
+  min-height: 44px;
+}
+.access .primary svg {
+  height: 19px;
+  width: 19px;
+}
+@media (min-width: 701px) and (max-width: 890px) {
+  .access .access-layout .access-art {
+    padding-inline: 24px;
+  }
+  .access .access-main {
+    padding-inline: 28px;
+  }
+}
+@media (max-width: 700px) {
+  .atlas-modal.access {
+    width: 460px;
+  }
+  .atlas-modal.access .access-layout .access-art {
+    min-height: 0;
+    padding: 16px 22px 21px;
+  }
+  .access .access-art::after {
+    inset: 5% -9% -3%;
+    background-size: 100% auto;
+    mask-image: linear-gradient(110deg, transparent 20%, #0002 64%, black 99%);
+  }
+  .access .access-art::before {
+    width: 26px;
+    top: 58%;
+    right: 13%;
+    z-index: -1;
+  }
+  .atlas-modal.access .access-line {
+    display: block;
+    font-size: clamp(21px, 6.1vw, 28px);
+    margin-top: 8px;
+    line-height: 1.1;
+  }
+  .access .access-line em {
+    display: inline;
+    font-size: 1em;
+  }
+  .access .access-main {
+    padding: 22px 22px 14px;
+  }
+  .atlas-modal.access .access-main h2 {
+    font-size: 32px;
+  }
+  .access .access-main form {
+    margin-top: 18px;
+    gap: 14px;
+  }
+  .access .access-field {
+    gap: 6px;
+  }
+  .access .access-switch {
+    margin-top: 14px;
+    padding-top: 7px;
+  }
+  .access .access-main .access-note {
+    font-size: 12.5px;
+  }
+}
+@media (max-width: 370px) {
+  .access .access-main {
+    padding-inline: 15px;
+  }
+  .access .access-length {
+    flex-basis: 100%;
+    max-width: none;
+  }
+  .access .access-switch {
+    gap: 0;
+  }
+}
+@media (max-height: 650px) {
+  .access .access-main {
+    padding-block: 18px 10px;
+  }
+  .access .access-main form {
+    gap: 12px;
+    margin-top: 14px;
+  }
+  .access .access-switch {
+    margin-top: 10px;
+    padding-top: 5px;
+  }
+  .atlas-modal.access .access-layout .access-art {
+    padding-block: 12px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .access .access-art::after {
+    animation: access-land 1.15s var(--settle) backwards;
+  }
+  .access .access-art::before {
+    animation: access-rise 1.4s var(--settle) backwards;
+  }
+  .access-main h2 {
+    animation: atlas-item-in 0.45s var(--settle) backwards;
+  }
+  .access .with-icon,
+  .access .with-icon > svg {
+    transition:
+      color 0.22s,
+      background-color 0.22s,
+      border-color 0.22s,
+      outline-color 0.22s;
+  }
+  .access .access-length span {
+    transition:
+      transform 0.32s var(--settle),
+      background-color 0.25s;
+  }
+  .access .primary svg {
+    transition: translate 0.24s var(--settle);
+  }
+  .access .primary:hover:not(:disabled) svg {
+    translate: 4px 0;
+  }
+  .access .access-loading {
+    animation: access-spin 0.9s linear infinite;
+  }
+  @keyframes access-land {
+    from {
+      transform: translateY(12px) scale(1.065);
+    }
+  }
+  @keyframes access-rise {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+  }
+  @keyframes access-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+}

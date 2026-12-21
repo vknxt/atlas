@@ -1,0 +1,671 @@
+.desk dialog.atlas-report-window[open] {
+  width: min(950px, 96vw);
+  padding: 0;
+  overflow: hidden;
+}
+.atlas-report-scroll {
+  max-height: calc(94dvh - 3px);
+  padding: 30px 32px 21px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.desk .atlas-report-window .cw-close {
+  background: var(--panel);
+  border-radius: 50%;
+  border: 1px solid var(--line);
+}
+.atlas-report-window
+  :is(
+    .atlas-report-top,
+    .atlas-report-bottom,
+    .atlas-report-axis,
+    .atlas-report-info,
+    .atlas-report-verify,
+    .atlas-report-links,
+    .atlas-report-symbol,
+    .atlas-report-dates,
+    .atlas-report-sources > *,
+    .atlas-report-table b,
+    .atlas-report-import h3,
+    .atlas-report-links a
+  ) {
+  display: flex;
+  align-items: center;
+}
+.atlas-report-window
+  :is(
+    .atlas-report-top,
+    .atlas-report-axis,
+    .atlas-report-info,
+    .atlas-report-links,
+    .atlas-report-verify
+  ) {
+  justify-content: space-between;
+  gap: 12px;
+}
+.desk .atlas-report-top h2 {
+  font-size: 38px;
+  margin: 0 0 2px;
+}
+.atlas-report-top {
+  padding-right: 45px;
+}
+.atlas-report-window p {
+  font-size: 15px;
+  color: var(--dim);
+  line-height: 1.55;
+}
+.atlas-report-dates {
+  padding: 4px;
+  border-radius: 13px;
+  background: var(--soft);
+}
+.desk .atlas-report-dates button {
+  padding: 0 14px;
+  min-height: 34px;
+  color: var(--dim);
+  font-size: 14px;
+}
+.desk .atlas-report-dates button[aria-pressed="true"] {
+  background: var(--panel);
+  box-shadow: 0 2px 6px #123f8421;
+  color: var(--ice);
+}
+.atlas-report-sources,
+.atlas-report-metrics {
+  display: grid;
+  grid-template-columns: 1fr 1fr 0.7fr;
+  gap: 12px;
+  margin: 22px 0 18px;
+}
+.desk .atlas-report-sources > * {
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  padding: 15px;
+  text-align: left;
+  gap: 12px;
+  justify-content: flex-start;
+  font-size: 16px;
+  font-weight: 580;
+  letter-spacing: -0.02em;
+}
+.atlas-report-sources > div {
+  opacity: 0.65;
+  border-style: dashed !important;
+}
+.atlas-report-sources small {
+  display: block;
+  font-weight: 420;
+  font-size: 13px;
+  letter-spacing: 0;
+}
+.desk .atlas-report-sources button > svg {
+  margin-left: auto;
+  color: var(--ice);
+  width: 17px;
+}
+.atlas-report-symbol {
+  background: white;
+  width: 40px;
+  height: 40px;
+  justify-content: center;
+  border: 1px solid #dce6f6;
+  border-radius: 12px;
+  flex: none;
+}
+.desk .atlas-report-symbol svg {
+  width: 25px;
+  height: 25px;
+}
+.atlas-report-window .atlas-report-welcome {
+  background: linear-gradient(116deg, var(--soft), var(--sky));
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: 1fr 1.08fr;
+  gap: 30px;
+  padding: 32px;
+  align-items: center;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.atlas-report-welcome:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.58;
+  background: var(--atlas-serra) center bottom/cover;
+  mask-image: linear-gradient(150deg, transparent 30%, black);
+}
+.midnight .atlas-report-welcome:before {
+  opacity: 0.14;
+}
+.desk .atlas-report-welcome h3 {
+  font:
+    510 clamp(32px, 4vw, 43px)/1.04 "Newsreader Variable",
+    serif;
+  letter-spacing: -0.048em;
+  margin: 0 0 12px;
+  max-width: 16ch;
+}
+.atlas-report-welcome h3 em {
+  display: block;
+  color: var(--ice);
+}
+.desk .atlas-report-primary {
+  background: linear-gradient(112deg, #2468ea, #1340b0);
+  color: #fff;
+  box-shadow: 0 6px 15px #103c9026;
+  border-radius: 22px;
+  padding-inline: 20px;
+  font-size: 14px;
+}
+.atlas-report-welcome .atlas-report-primary {
+  margin-top: 22px;
+}
+.desk .atlas-report-primary:hover {
+  filter: brightness(1.1);
+}
+.atlas-report-illustration {
+  padding: 20px 22px 15px;
+  align-self: center;
+  min-width: 0;
+  background: color-mix(in srgb, var(--panel) 84%, transparent);
+  border: 1px solid var(--panel);
+  border-radius: 16px;
+  box-shadow: 0 15px 48px -20px #1435784a;
+}
+.atlas-report-bars {
+  height: 135px;
+  display: flex;
+  align-items: flex-end;
+  border-bottom: 1px solid var(--line);
+  background: repeating-linear-gradient(
+    0deg,
+    transparent 0 calc(25% - 1px),
+    var(--line) calc(25% - 1px) 25%
+  );
+}
+.atlas-report-bars i {
+  flex: 1;
+  border-radius: 5px 5px 0 0;
+  background: linear-gradient(#649cfc, #184ac2);
+}
+.atlas-report-bottom {
+  gap: 12px;
+  padding-block: 15px;
+  border-bottom: 1px solid var(--line);
+}
+.desk .atlas-report-bottom button {
+  padding: 0 14px;
+  color: var(--ice);
+  font-size: 14px;
+}
+.desk .atlas-report-bottom svg:last-child {
+  width: 15px;
+}
+.desk .atlas-report-note {
+  font-size: 13px;
+  padding-top: 15px;
+}
+.atlas-report-info {
+  font-size: 14px;
+  color: var(--dim);
+}
+.desk .atlas-report-info button,
+.desk .atlas-report-import > button,
+.desk .atlas-report-links > * {
+  font-size: 14px;
+  min-height: 36px;
+  padding: 0 6px;
+  color: var(--ice);
+  gap: 6px;
+}
+.atlas-report-info select {
+  max-width: 48%;
+  border-radius: 8px;
+  background: var(--soft);
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+}
+.atlas-report-metrics {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 10px;
+}
+.desk .atlas-report-metrics button {
+  display: grid;
+  justify-content: start;
+  text-align: left;
+  padding: 14px 20px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  gap: 2px;
+  color: var(--dim);
+  font-size: 14px;
+}
+.desk .atlas-report-metrics button[aria-pressed="true"] {
+  color: var(--ice);
+  background: var(--soft);
+  border-color: var(--ice);
+}
+.atlas-report-metrics strong {
+  font-size: 24px;
+  font-weight: 560;
+  letter-spacing: -0.04em;
+  color: var(--text);
+}
+.atlas-report-graph {
+  padding: 8px 4px 16px;
+}
+.atlas-report-axis {
+  font-size: 13px;
+  color: var(--dim);
+}
+.atlas-report-axis b {
+  font-size: 15px;
+  color: var(--text);
+  font-weight: 560;
+}
+.atlas-report-bars {
+  gap: 0;
+  margin: 14px 0 6px;
+  height: 150px;
+}
+.desk .atlas-report-graph button.atlas-report-bar {
+  padding: 0;
+  height: 100%;
+  min-width: 0;
+  flex: 1;
+  border-radius: 0;
+  align-items: flex-end;
+  justify-content: center;
+}
+.atlas-report-bar i {
+  transform: scaleY(0);
+  height: 100%;
+  max-width: min(76%, 50px);
+  pointer-events: none;
+}
+.atlas-report-bar[data-on="true"] i {
+  background: var(--ice);
+}
+.atlas-report-table {
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.atlas-report-table > div {
+  display: grid;
+  grid-template-columns: 2fr 1fr 0.8fr 0.8fr;
+  text-align: right;
+  border-top: 1px solid var(--line);
+  padding: 11px 5px;
+  gap: 5px;
+  align-items: center;
+}
+.atlas-report-table > div:first-child {
+  color: var(--dim);
+  font-size: 13px;
+}
+.atlas-report-table b {
+  text-align: left;
+  gap: 10px;
+  font-weight: 520;
+  min-width: 0;
+}
+.atlas-report-table .atlas-report-symbol {
+  width: 27px;
+  height: 27px;
+  border-radius: 8px;
+}
+.desk .atlas-report-table svg {
+  width: 17px;
+  height: 17px;
+}
+.atlas-report-import {
+  padding: 18px 0 0;
+}
+.atlas-report-import h3 {
+  font-size: 24px;
+  letter-spacing: -0.04em;
+  margin: 15px 0 8px;
+  gap: 12px;
+}
+.desk .atlas-report-window .atlas-report-drop {
+  cursor: pointer;
+  position: relative;
+  justify-items: center;
+  padding: 36px 12px;
+  border: 1px dashed var(--ice);
+  background: var(--soft);
+  color: var(--ice);
+  border-radius: 18px;
+  margin: 20px 0 10px;
+  text-align: center;
+}
+.atlas-report-drop:focus-within {
+  outline: 2px solid var(--ice);
+  outline-offset: 3px;
+}
+.desk .atlas-report-drop svg {
+  width: 34px;
+  height: 34px;
+}
+.atlas-report-drop b {
+  font-size: 17px;
+  font-weight: 570;
+}
+.atlas-report-drop input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.atlas-report-verify {
+  padding-block: 10px;
+  flex-wrap: wrap;
+}
+.desk .atlas-report-window [role="alert"] {
+  color: #c94d3d;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .atlas-report-sources button .atlas-report-symbol {
+    transition: transform 0.3s;
+  }
+  .atlas-report-sources button:hover .atlas-report-symbol {
+    transform: rotate(-6deg) scale(1.08);
+  }
+}
+@media (max-width: 750px) {
+  .atlas-report-scroll {
+    padding: 20px 16px 12px;
+  }
+  .atlas-report-window .atlas-report-welcome {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 17px;
+  }
+
+  .atlas-report-illustration {
+    padding: 12px 14px 9px;
+  }
+  .desk .atlas-report-top h2 {
+    font-size: 36px;
+  }
+  .atlas-report-top {
+    justify-content: stretch;
+    grid-template-columns: minmax(0, 1fr);
+    display: grid !important;
+    padding-right: 0;
+  }
+  .desk .atlas-report-dates button {
+    flex: 1;
+    white-space: nowrap;
+    padding: 0 5px;
+  }
+  .atlas-report-sources {
+    margin: 11px 0;
+    gap: 6px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .desk .atlas-report-sources > * {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    justify-content: center;
+    font-size: 14px;
+    gap: 6px;
+    padding: 9px 1px;
+  }
+  .atlas-report-sources small {
+    font-size: 11px;
+  }
+  .desk .atlas-report-sources button > svg {
+    display: none;
+  }
+  .atlas-report-sources .atlas-report-symbol {
+    width: 32px;
+    height: 32px;
+  }
+  .desk .atlas-report-sources .atlas-report-symbol svg {
+    width: 21px;
+    height: 21px;
+  }
+  .atlas-report-metrics {
+    gap: 6px;
+  }
+  .desk .atlas-report-metrics button {
+    font-size: 12px;
+    padding: 10px 6px;
+    align-content: start;
+  }
+  .atlas-report-metrics strong {
+    font-size: clamp(15px, 3.8vw, 20px);
+  }
+  .atlas-report-info,
+  .desk .atlas-report-info button {
+    font-size: 12px;
+  }
+  .atlas-report-table > div,
+  .atlas-report-table > div:first-child {
+    grid-template-columns: 1.2fr 0.7fr 0.9fr;
+    font-size: 12px;
+  }
+  .atlas-report-table b {
+    grid-column: 1/-1;
+    font-size: 14px;
+  }
+  .atlas-report-table > div span:nth-child(2) {
+    text-align: left;
+  }
+  .atlas-report-table > div:first-child b {
+    margin-bottom: 6px;
+  }
+  .atlas-report-bottom {
+    justify-content: space-between;
+    gap: 2px;
+  }
+  .desk .atlas-report-bottom button {
+    font-size: 13px;
+    gap: 6px;
+    padding: 0 2px;
+  }
+  .desk .atlas-report-bottom svg:last-child {
+    display: none;
+  }
+  .atlas-report-axis,
+  .atlas-report-axis b {
+    font-size: 12px;
+  }
+  .atlas-report-graph .atlas-report-bars {
+    height: 105px;
+  }
+  .atlas-report-graph .atlas-report-bars i {
+    border-radius: 2px 2px 0 0;
+  }
+}
+
+@media (max-width: 410px) {
+  .atlas-report-metrics {
+    grid-template-columns: 1.32fr 1fr 1.07fr;
+    gap: 4px;
+  }
+  .desk .atlas-report-metrics button {
+    padding: 10px 4px;
+    font-size: clamp(11px, 3vw, 12px);
+    border-radius: 10px;
+  }
+  .atlas-report-metrics strong {
+    font-size: clamp(13px, 3.9vw, 16px);
+  }
+  .atlas-report-info {
+    gap: 2px !important;
+    flex-wrap: wrap;
+  }
+  .desk .atlas-report-info button {
+    gap: 2px;
+    padding: 0;
+  }
+}
+@media (min-width: 800px) and (min-height: 850px) {
+  .desk .atlas-report-window .atlas-report-scroll:has(.atlas-report-table) {
+    padding-block: 26px 16px;
+  }
+  .atlas-report-scroll:has(.atlas-report-table) .atlas-report-sources {
+    margin: 14px 0 8px;
+  }
+  .desk
+    .atlas-report-scroll:has(.atlas-report-table)
+    .atlas-report-sources
+    > * {
+    padding-block: 10px;
+  }
+  .atlas-report-scroll .atlas-report-bars {
+    height: 125px;
+  }
+  .atlas-report-scroll .atlas-report-table > div {
+    padding-block: 8px;
+  }
+  .atlas-report-scroll .atlas-report-bottom {
+    padding-block: 7px;
+  }
+}
+
+.atlas-report-heading,
+.atlas-report-legend,
+.atlas-report-note {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.atlas-report-heading .atlas-report-mark {
+  width: 50px;
+  height: 50px;
+  display: grid;
+  place-items: center;
+  border-radius: 15px;
+  background: linear-gradient(150deg, #3979ff, #113baf);
+  box-shadow:
+    0 6px 14px #1d4eb028,
+    inset 0 1px 1px #fff6;
+  color: white;
+}
+.desk .atlas-report-mark svg {
+  width: 26px;
+  height: 26px;
+}
+.atlas-report-heading p {
+  font-size: 14px;
+}
+.atlas-report-dates > svg {
+  margin-inline: 10px 4px;
+  color: var(--dim);
+}
+.atlas-report-note {
+  gap: 8px;
+}
+.atlas-report-note svg {
+  color: var(--ice);
+}
+.atlas-report-legend {
+  justify-content: space-between;
+  font-size: 14px;
+  font-weight: 520;
+}
+.atlas-report-legend small {
+  font-size: 12px;
+  font-weight: 430;
+}
+.atlas-report-illustration strong {
+  font-weight: 570;
+  display: block;
+  font-size: 27px;
+  letter-spacing: -0.04em;
+  margin-top: 3px;
+}
+.desk .atlas-report-illustration svg {
+  display: block;
+  width: 100%;
+  height: 122px;
+  color: var(--ice);
+  margin: 1px 0 4px;
+}
+.desk .atlas-report-window .atlas-report-sources button small {
+  color: var(--ice);
+}
+.desk .atlas-report-window button:focus-visible {
+  outline-offset: -2px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .desk .atlas-report-sources button {
+    transition:
+      background-color 0.2s,
+      border-color 0.2s,
+      box-shadow 0.2s;
+  }
+  .desk .atlas-report-sources button:hover {
+    border-color: color-mix(in srgb, var(--ice) 45%, var(--line));
+    box-shadow: 0 3px 10px #2145920d;
+  }
+}
+@media (max-width: 750px) {
+  .desk .atlas-report-window .atlas-report-top h2 {
+    font-size: 32px;
+  }
+  .atlas-report-heading {
+    gap: 10px;
+    padding-right: 30px;
+  }
+  .atlas-report-heading .atlas-report-mark {
+    width: 41px;
+    height: 41px;
+    flex: none;
+    border-radius: 12px;
+  }
+  .atlas-report-heading p {
+    font-size: 13px;
+  }
+  .atlas-report-legend {
+    font-size: 13px;
+    gap: 2px;
+  }
+  .atlas-report-legend small {
+    font-size: 11px;
+  }
+  .atlas-report-illustration strong {
+    font-size: 22px;
+  }
+  .desk .atlas-report-illustration svg {
+    height: clamp(62px, 8dvh, 85px);
+  }
+  .atlas-report-dates > svg {
+    display: none;
+  }
+  .atlas-report-note {
+    align-items: flex-start;
+  }
+  .atlas-report-bottom {
+    padding-block: 5px;
+  }
+  .desk .atlas-report-note {
+    padding-top: 9px;
+    font-size: 12px;
+  }
+  .desk .atlas-report-welcome h3 {
+    margin: 0 0 8px;
+    font-size: 32px;
+  }
+  .desk .atlas-report-welcome p {
+    font-size: 14px;
+  }
+  .atlas-report-welcome .atlas-report-primary {
+    margin-top: 14px;
+  }
+  .atlas-report-window .atlas-report-welcome {
+    gap: 16px;
+  }
+}

@@ -1,0 +1,328 @@
+.desk dialog.chat-window {
+  margin: auto;
+  position: fixed;
+  inset: 0;
+  width: min(720px, 96vw);
+  max-width: 96vw;
+  max-height: 94dvh;
+  box-sizing: border-box;
+  padding: 30px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--panel);
+  color: var(--text);
+  box-shadow: 0 28px 94px #021a443b;
+  font:
+    400 15px/1.5 "Host Grotesk Variable",
+    sans-serif;
+}
+.desk dialog.chat-window::backdrop {
+  background: #09214765;
+  backdrop-filter: blur(7px);
+}
+.desk .chat-window .cw-close {
+  position: absolute;
+  z-index: 2;
+  top: 14px;
+  right: 15px;
+  min-height: 38px;
+  width: 38px;
+  padding: 0;
+  color: var(--dim);
+}
+.desk .chat-window h2 {
+  margin: 0 30px 16px 0;
+  font:
+    500 36px/1.1 "Newsreader Variable",
+    Georgia,
+    serif;
+  letter-spacing: -0.05em;
+  color: var(--text);
+}
+.desk .chat-window p,
+.desk .hs-intro p {
+  margin: 0;
+}
+.desk .rail-actions {
+  padding-block: 12px;
+  gap: 0;
+}
+.desk .rail-actions > button,
+.desk .rail-actions .rail-search button {
+  min-height: 40px;
+}
+.desk .archive {
+  min-height: 176px;
+}
+.hs-top,
+.hs-filters,
+.hs-row,
+.hs-foot,
+.hs-time {
+  display: flex;
+  align-items: center;
+}
+.desk .hs-top {
+  justify-content: space-between;
+  padding: 7px 6px 4px;
+}
+.desk .hs-top h2 {
+  margin: 0 0 0 4px;
+  color: var(--text);
+}
+.desk .hs-top button,
+.desk .hs-intro button,
+.desk .hs-empty button {
+  min-height: 34px;
+  padding: 0 5px;
+  font-size: 13px;
+  color: var(--ice);
+  gap: 4px;
+}
+.desk .hs-top button svg,
+.desk .hs-intro button svg {
+  width: 14px;
+}
+.desk .hs-intro {
+  color: var(--dim);
+  padding: 3px 11px;
+  font-size: 14px;
+  line-height: 1.55;
+}
+.desk .hs-intro button {
+  padding: 0;
+}
+.hs-search,
+.hs-wrap,
+.desk .hs-window[open] {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+.desk .hs-window[open] {
+  height: min(680px, 89dvh);
+  padding-bottom: 12px;
+}
+.hs-list {
+  flex: 1;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+.desk .hs-search .find-thread {
+  margin: 0 1px 2px;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+.desk .hs-search .find-thread:focus-within {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ice) 10%, transparent);
+}
+.desk .hs-search input[type="text"]:focus {
+  outline: none;
+}
+.desk .hs-window .find-thread input[type="text"] {
+  min-height: 48px;
+  font-size: 16px;
+}
+.desk .hs-window .find-thread {
+  padding-inline: 16px 8px;
+}
+.hs-date {
+  padding: 12px 10px 4px;
+  color: var(--dim);
+  font-size: 12px;
+  font-weight: 550;
+}
+.hs-row {
+  border-radius: 12px;
+  transition: background-color 0.2s;
+}
+.hs-row:hover,
+.hs-row:focus-within {
+  background: var(--soft);
+}
+.hs-row[data-selected="true"] {
+  background: var(--active);
+  color: var(--ice);
+}
+.desk .hs-row button {
+  min-height: 39px;
+  padding: 6px 9px;
+  color: inherit;
+  font-size: 14px;
+  gap: 10px;
+}
+.desk .hs-row button:focus-visible {
+  outline-offset: -2px;
+}
+.desk .hs-row .hs-open {
+  min-width: 0;
+  flex: 1;
+  justify-content: flex-start;
+  text-align: left;
+}
+.desk .hs-row svg {
+  width: 16px;
+  color: var(--dim);
+}
+.desk .hs-row mark {
+  background: var(--active);
+  color: var(--ice);
+  font-weight: 650;
+  border-radius: 3px;
+}
+.hs-main {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 3px;
+}
+.hs-main b,
+.hs-main small {
+  font-weight: 450;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.hs-main small {
+  font-size: 12px;
+}
+.desk .hs-window .hs-open {
+  min-height: 64px;
+  padding: 10px;
+  gap: 14px;
+}
+.desk .hs-window .hs-main b {
+  font-size: 15px;
+  font-weight: 560;
+}
+.desk .hs-window .hs-main small {
+  font-size: 14px;
+}
+.desk .hs-window .hs-open > svg {
+  width: 35px;
+  height: 35px;
+  padding: 8px;
+  border-radius: 11px;
+  color: var(--ice);
+  background: var(--soft);
+}
+.hs-time,
+.hs-foot {
+  color: var(--dim);
+  font-size: 12px;
+  gap: 7px;
+}
+.desk .hs-row .hs-tool {
+  width: 38px;
+  padding: 0;
+}
+.desk .hs-row .hs-tool:hover svg {
+  color: var(--ice);
+}
+.desk .hs-row .hs-trash:hover svg {
+  color: #d85352;
+}
+.hs-filters {
+  gap: 3px;
+  margin: 14px 0 0;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 12px;
+}
+.desk .hs-filters button {
+  font-size: 14px;
+  color: var(--dim);
+  padding: 0 14px;
+  min-height: 36px;
+  border-radius: 10px;
+}
+.desk .hs-filters button[aria-pressed="true"] {
+  background: var(--active);
+  color: var(--ice);
+}
+.hs-foot {
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  padding: 12px 0 2px;
+}
+.hs-empty {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  color: var(--dim);
+  font-size: 14px;
+  gap: 4px;
+  padding: 8px 0;
+  text-align: center;
+}
+.hs-window .hs-empty {
+  height: 100%;
+  gap: 10px;
+}
+.desk .hs-window .hs-empty svg {
+  width: 32px;
+  height: 32px;
+  color: var(--ice);
+}
+@media (max-height: 780px) {
+  .desk .rail-actions > button,
+  .desk .rail-actions .rail-search button {
+    min-height: 36px;
+  }
+  .desk .rail-actions {
+    padding-block: 7px;
+  }
+  .desk .archive {
+    min-height: 144px;
+  }
+  .desk .rail-top {
+    margin-bottom: 10px;
+  }
+  .desk .rail-end {
+    margin-top: 6px;
+    padding-top: 5px;
+  }
+}
+@media (max-width: 600px) {
+  .desk dialog.chat-window[open] {
+    width: 96vw;
+    padding: 23px 14px 14px;
+    border-radius: 20px;
+  }
+  .desk .chat-window h2 {
+    font-size: 27px;
+  }
+  .desk .chat-window .cw-close {
+    top: 12px;
+    right: 7px;
+  }
+  .hs-foot span:last-child,
+  .hs-time,
+  .desk .hs-window .hs-open > svg {
+    display: none;
+  }
+  .desk .hs-window .hs-open {
+    padding: 8px 5px;
+  }
+  .desk .hs-window .hs-main small {
+    font-size: 13px;
+  }
+  .desk .hs-filters {
+    gap: 1px;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+  .desk .hs-filters button {
+    font-size: clamp(11px, 3.4vw, 14px);
+    padding: 0 1.5vw;
+  }
+  .desk .hs-window .find-thread {
+    padding-inline: 8px 0;
+  }
+  .desk .hs-window .find-thread input[type="text"] {
+    font-size: 14px;
+  }
+}

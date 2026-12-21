@@ -1,0 +1,44 @@
+{
+  "name": "web",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -H 127.0.0.1 -p 3129",
+    "db:migrate": "node migrate-vault.mjs",
+    "start:https": "node secure-server.mjs",
+    "build": "next build",
+    "start": "node secure-server.mjs",
+    "assets": "node optimize-assets.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/host-grotesk": "^5.3.1",
+    "@fontsource-variable/newsreader": "^5.3.1",
+    "@gsap/react": "^2.1.2",
+    "@next/env": "16.5.2",
+    "better-sqlite3-multiple-ciphers": "13.2.0",
+    "clsx": "^2.1.1",
+    "diff": "^9.0.0",
+    "docx": "^9.17.0",
+    "framer-motion": "15.0.3",
+    "gsap": "^3.15.1",
+    "lucide-react": "^1.93.0",
+    "next": "^16.5.2",
+    "otpauth": "^9.6.0",
+    "papaparse": "^5.7.2",
+    "pdfjs-dist": "^6.5.438",
+    "qrcode-generator": "^2.0.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwind-merge": "^3.7.3",
+    "three": "^0.187.0",
+    "zod": "^4.6.7"
+  },
+  "type": "module",
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/papaparse": "^5.5.3",
+    "@types/three": "^0.187.0",
+    "postcss": "^8.5.35",
+    "sharp": "0.35.6",
+    "tailwindcss": "^4.3.5"
+  }
+}

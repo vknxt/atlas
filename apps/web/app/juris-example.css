@@ -1,0 +1,506 @@
+.landing .home-hero .juris.hero__window {
+  --pad: clamp(22px, 4.8%, 34px);
+  border-radius: 26px;
+  border: 1px solid #ffffffbf;
+  background: white;
+  box-shadow:
+    0 0 0 7px #ffffff85,
+    0 28px 75px -21px #16386355,
+    0 3px 10px #12285717;
+  overflow: hidden;
+}
+.juris-head {
+  min-height: 80px;
+  padding: 12px var(--pad);
+  display: flex;
+  gap: 13px;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  color: white;
+  background:
+    radial-gradient(ellipse 45% 200% at 53% 115%, #286affd9, transparent 84%),
+    linear-gradient(110deg, #0b244f, #163e99 57%, #091f4a);
+}
+.landing .juris-engraving {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 114%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -1;
+  color: #9bcdff69;
+  stroke-width: 0.74;
+  mask-image: linear-gradient(
+    90deg,
+    transparent 9%,
+    black 44%,
+    #000a 68%,
+    transparent 100%
+  );
+}
+.juris-symbol,
+.juris-avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.juris-symbol {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: linear-gradient(145deg, #ffffff42, #ffffff0c);
+  box-shadow:
+    inset 0 0 0 1px #ffffff52,
+    0 3px 12px #06194026;
+}
+.landing .juris-symbol svg {
+  width: 24px;
+  height: 24px;
+  stroke-width: 1.55;
+}
+.juris-head strong {
+  font-size: 19px;
+  font-weight: 650;
+  letter-spacing: -0.035em;
+  line-height: 1;
+}
+.landing .juris-head em {
+  font: italic 450 26px/1 var(--serif);
+  color: #e4f3ff;
+  letter-spacing: -0.04em;
+  vertical-align: -1px;
+}
+.juris-head small {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-left: auto;
+  padding: 6px 12px;
+  border: 1px solid #e7f6ff44;
+  border-radius: 24px;
+  background: #0e27595c;
+  font-size: 12px;
+  color: #f2f8ff;
+}
+.juris-head small::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  background: #9bd7ff;
+  box-shadow: 0 0 0 3px #9bd7ff22;
+  border-radius: 50%;
+}
+.juris-progress {
+  height: 2px;
+  position: absolute;
+  inset: auto 0 0;
+  background: linear-gradient(90deg, #689bff, #b1eaff);
+  transform-origin: left;
+}
+.juris-content {
+  padding: 24px var(--pad) 18px;
+  background: radial-gradient(
+    ellipse 80% 140px at 76% 0%,
+    #eef5ff,
+    transparent
+  );
+}
+.juris-user {
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-end;
+  gap: 10px;
+}
+.landing .juris-bubble button {
+  padding: 13px 19px;
+  background: linear-gradient(125deg, #e9f2ff, #dceaff);
+  box-shadow: inset 0 0 0 1px #1f59bd14;
+  border-radius: 19px 19px 5px 19px;
+  color: #0b377b;
+  font-size: 16px;
+  font-weight: 480;
+  text-align: left;
+  line-height: 1.5;
+}
+.landing .juris-bubble button:hover {
+  background: #d3e6ff;
+}
+.juris-avatar {
+  width: 34px;
+  height: 34px;
+  color: #355699;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow:
+    0 1px 5px #173f7614,
+    inset 0 0 0 1px #d4e2f7;
+}
+.juris .juris-steps {
+  padding: 0;
+  list-style: none;
+  margin: 22px 0 25px;
+}
+.juris-steps li {
+  font-size: 14px;
+  color: #445a78;
+  line-height: 20px;
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+}
+.juris-steps li:not(:last-child) {
+  padding-bottom: 11px;
+}
+.landing .juris-steps svg {
+  margin: 0 2px;
+  height: 20px;
+  width: 20px;
+  color: #087c65;
+  stroke-dasharray: 1;
+}
+.juris-steps circle {
+  fill: #e1f8f0;
+  stroke-width: 1.25;
+}
+.juris-steps path {
+  stroke-width: 2.1;
+}
+.juris-steps i {
+  position: absolute;
+  left: 11px;
+  top: 21px;
+  bottom: 1px;
+  width: 2px;
+  background: #bee8dd;
+  transform-origin: top;
+}
+.juris-answer {
+  position: relative;
+}
+.juris-wait {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  position: absolute;
+  top: 8px;
+  left: 3px;
+  right: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.juris-lines {
+  position: absolute;
+  top: 36px;
+  left: 34px;
+  width: calc(100% - 42px);
+  display: grid;
+  gap: 14px;
+}
+.juris-lines b {
+  height: 10px;
+  background: linear-gradient(95deg, #dce9fd, #eef5ff);
+  border-radius: 10px;
+  transform-origin: left;
+}
+.juris-lines b:nth-child(2) {
+  width: 90%;
+}
+.juris-lines b:last-child {
+  width: 57%;
+}
+.juris-wait i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #235ce2;
+}
+.juris-result {
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  gap: 13px;
+  color: #2f4461;
+  font-size: 16px;
+  line-height: 1.52;
+  letter-spacing: -0.01em;
+}
+.landing .juris-result > svg {
+  width: 24px;
+  height: 24px;
+  color: #2156dd;
+  fill: #dfecff;
+}
+.juris-result .juris-lead {
+  font: 500 27px/1.1 var(--serif);
+  letter-spacing: -0.032em;
+  color: #0a2247;
+  text-wrap: balance;
+  margin-bottom: 7px;
+}
+.juris-result p:last-child {
+  text-wrap: pretty;
+}
+.juris-word {
+  display: inline-block;
+}
+.juris-sources {
+  margin: 14px 0 0 37px;
+  display: flex;
+  align-items: center;
+  gap: 3px 8px;
+  flex-wrap: wrap;
+  color: #506584;
+  font-size: 13px;
+}
+.juris-sources > span {
+  margin-right: 3px;
+}
+.landing .juris-sources a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #183f93;
+  transition: color 0.18s;
+  font-weight: 500;
+  min-height: 44px;
+  padding: 0 12px;
+  position: relative;
+  isolation: isolate;
+  border-radius: 20px;
+}
+.juris-sources a::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 5px 0;
+  background: #f2f7ff;
+  border: 1px solid #dae6fa;
+  border-radius: inherit;
+}
+.landing .juris-sources svg {
+  width: 15px;
+  height: 15px;
+}
+.juris-sources a:hover::before {
+  background: #e3efff;
+}
+.juris-actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 14px var(--pad);
+  background: linear-gradient(110deg, #f4f8ff, #fafcff);
+  border-top: 1px solid #e3ebf7;
+  position: relative;
+}
+.landing .juris-use {
+  color: white;
+  background: linear-gradient(125deg, #2462ee, #113cb7);
+  box-shadow:
+    0 5px 14px -5px #1743c656,
+    inset 0 1px #ffffff4f;
+  border-radius: 24px;
+  padding: 0 19px;
+  gap: 13px;
+  margin-right: auto;
+  position: relative;
+  overflow: hidden;
+}
+.juris-shine {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 25%,
+    #ffffff45,
+    transparent 75%
+  );
+  opacity: 0;
+  pointer-events: none;
+}
+.juris-actions [role="status"] {
+  position: absolute;
+  bottom: calc(100% - 7px);
+  right: var(--pad);
+  background: #0a2957;
+  color: #fff;
+  border-radius: 12px;
+  padding: 5px 10px;
+  font-size: 13px;
+}
+.juris-actions [role="status"]:empty {
+  padding: 0;
+}
+.landing .juris-icon {
+  color: #29476e;
+  background: white;
+  border-radius: 50%;
+  width: 44px;
+  padding: 0;
+  box-shadow:
+    0 2px 5px #183e7d0a,
+    inset 0 0 0 1px #d3e1f5;
+}
+.landing .juris-icon:hover {
+  color: #104cd8;
+  background: #eef5ff;
+}
+.landing .juris-icon .lucide-check {
+  color: #00795f;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .juris-actions svg,
+  .juris-sources svg,
+  .juris-head .expand-example svg {
+    transition:
+      translate 0.26s,
+      rotate 0.42s,
+      transform 0.32s;
+  }
+  .juris-use:hover svg {
+    translate: 3px 0;
+  }
+  .juris-sources a:hover svg:last-child {
+    translate: 2px -2px;
+  }
+  .juris-play:hover .lucide-rotate-ccw {
+    rotate: -55deg;
+  }
+  .juris-icon svg,
+  .juris-actions [role="status"]:not(:empty) {
+    animation: juris-pop 0.34s var(--settle);
+  }
+  @keyframes juris-pop {
+    from {
+      opacity: 0;
+      scale: 0.76;
+      translate: 0 3px;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .juris .juris-play {
+    display: none;
+  }
+}
+@media (max-width: 960px) {
+  .juris-head {
+    min-height: 62px;
+    padding: 8px 14px;
+    gap: 10px;
+  }
+  .juris-head small {
+    display: none;
+  }
+  .landing .juris-head .expand-example {
+    margin-left: auto;
+    color: white;
+    padding: 0 4px;
+    outline-color: #fff;
+  }
+  .juris-symbol {
+    width: 36px;
+    height: 36px;
+    border-radius: 11px;
+  }
+  .landing .juris-symbol svg {
+    width: 21px;
+    height: 21px;
+  }
+}
+@media (max-width: 540px) {
+  .landing .home-hero .juris.hero__window {
+    --pad: 16px;
+    border-radius: 18px;
+  }
+  .juris-head {
+    gap: 8px;
+    padding-inline: 11px;
+  }
+  .juris-head strong {
+    font-size: 15px;
+  }
+  .landing .juris-head em {
+    font-size: 21px;
+  }
+  .juris-content {
+    padding-block: 17px 14px;
+  }
+  .juris-lines {
+    left: 0;
+    width: 100%;
+  }
+  .juris-avatar {
+    display: none;
+  }
+  .landing .juris-bubble button {
+    font-size: 15px;
+    padding: 11px 15px;
+  }
+  .juris-bubble {
+    max-width: 95%;
+  }
+  .juris .juris-steps {
+    margin: 18px 0 21px;
+  }
+  .juris-steps li {
+    font-size: 13px;
+    gap: 9px;
+    line-height: 19px;
+  }
+  .juris-steps li:not(:last-child) {
+    padding-bottom: 8px;
+  }
+  .juris-result {
+    font-size: 15px;
+    gap: 0 8px;
+    display: block;
+  }
+  .landing .juris-result > svg {
+    float: left;
+    width: 21px;
+    height: 21px;
+    margin-right: 9px;
+  }
+  .juris-result .juris-lead {
+    font-size: 23px;
+    line-height: 1.12;
+  }
+  .juris-sources {
+    margin: 10px 0 0;
+    gap: 0 5px;
+    font-size: 12px;
+  }
+  .juris-sources > span {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+  .landing .juris-sources a {
+    padding: 0 10px;
+    gap: 5px;
+  }
+  .juris-actions {
+    padding-block: 11px;
+  }
+  .landing .juris-use {
+    padding: 0 14px;
+    gap: 7px;
+  }
+}
+@media (max-width: 372px) {
+  .landing .home-hero .juris.hero__window {
+    --pad: 12px;
+  }
+  .juris-symbol {
+    display: none;
+  }
+  .landing .juris-sources a {
+    padding: 0 6px;
+    gap: 4px;
+  }
+  .landing .juris-sources a svg:first-child {
+    display: none;
+  }
+}

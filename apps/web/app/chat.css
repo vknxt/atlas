@@ -1,0 +1,837 @@
+/* Superfícies do chat e temas */
+.desk {
+  --canvas: #fafcff;
+  --rail: #fff;
+  --panel: white;
+  --soft: #eef4fc;
+  --active: #e2edff;
+  --text: #112746;
+  --dim: #526683;
+  --line: #dbe5f3;
+  --ice: #184ebd;
+  --sky: #e2efff;
+  --shadow: 0 16px 46px -14px #19427e23, 0 2px 6px #12377209;
+  --measure: 788px;
+  --margin: clamp(20px, 4vw, 56px);
+  display: grid;
+  grid-template-columns: 278px minmax(0, 1fr);
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--canvas);
+  color: var(--text);
+  font:
+    400 16px/1.5 "Host Grotesk Variable",
+    sans-serif;
+}
+.desk.midnight {
+  color-scheme: dark;
+  --canvas: #0c172a;
+  --rail: #101f34;
+  --panel: #162842;
+  --soft: #203652;
+  --active: #213e65;
+  --text: #edf4ff;
+  --dim: #afc4e2;
+  --line: #304764;
+  --ice: #9fcaff;
+  --sky: #122845;
+  --shadow: 0 18px 52px -15px #0005, 0 2px 6px #0002;
+}
+.desk :where(button, a) {
+  text-decoration: none;
+  color: inherit;
+  letter-spacing: -0.01em;
+  font-size: 15px;
+  font-weight: 500;
+}
+.desk :where(p, small) {
+  color: var(--dim);
+}
+.desk button {
+  color: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  min-height: 44px;
+}
+.desk button:hover:not(:disabled) {
+  background-color: var(--soft);
+  transform: none;
+}
+.desk :focus-visible,
+.desk .askbox textarea:focus-visible {
+  outline: 2px solid var(--ice);
+  outline-offset: 2px;
+}
+.desk svg {
+  width: 19px;
+  height: 19px;
+  stroke-width: 1.75;
+  flex: none;
+}
+.desk .for-phone {
+  display: none;
+}
+.desk.collapsed {
+  grid-template-columns: minmax(0, 1fr);
+}
+.desk.collapsed > aside {
+  display: none;
+}
+.desk .chat-rail {
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 16px;
+  background: var(--rail);
+  border-right: 1px solid var(--line);
+  overflow: auto;
+}
+.desk .rail-top,
+.desk .account,
+.desk .archive h2,
+.desk .roomtop,
+.desk .room-name,
+.desk .find-thread,
+.desk .thread-list > div {
+  display: flex;
+  align-items: center;
+}
+.desk .rail-top {
+  padding: 0 0 0 8px;
+  justify-content: space-between;
+  margin-bottom: 22px;
+}
+.desk .logo {
+  font-size: 28px;
+  font-weight: 640;
+  letter-spacing: -0.06em;
+  gap: 7px;
+}
+.desk .logo svg {
+  height: 31px;
+  width: 31px;
+  color: var(--ice);
+}
+.desk .rail-top button,
+.desk .account button,
+.desk .roomtop button {
+  width: 44px;
+  padding: 0;
+  color: var(--dim);
+  flex: none;
+}
+.desk .newturn {
+  color: white;
+  box-shadow: 0 5px 12px #104eb122;
+  min-height: 48px;
+  justify-content: flex-start;
+  border-radius: 13px;
+  padding: 0 16px;
+  gap: 12px;
+  font-weight: 560;
+}
+.desk .rail-actions {
+  display: grid;
+  gap: 2px;
+  padding: 16px 0 20px;
+  border-bottom: 1px solid var(--line);
+}
+.desk :is(.rail-actions, .rail-end) > button {
+  width: 100%;
+  justify-content: flex-start;
+  gap: 12px;
+  padding: 0 13px;
+}
+.desk :is(.rail-actions, .rail-end) svg {
+  color: var(--dim);
+}
+.desk .archive {
+  display: flex;
+  flex-direction: column;
+  min-height: 158px;
+  flex: 1;
+}
+.desk .archive h2 {
+  color: var(--dim);
+  font-size: 14px;
+  font-weight: 550;
+  gap: 9px;
+  letter-spacing: 0;
+  margin: 23px 12px 12px;
+}
+.desk .archive h2 svg {
+  width: 17px;
+}
+.desk .find-thread {
+  padding-left: 11px;
+  gap: 8px;
+  color: var(--dim);
+  background: var(--canvas);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  margin-bottom: 8px;
+}
+.desk .find-thread:focus-within,
+.desk .askbox:focus-within {
+  border-color: var(--ice);
+}
+.desk .find-thread input[type="text"] {
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  width: 100%;
+  min-width: 0;
+  color: var(--text);
+  font-size: 14px;
+  padding: 0 3px;
+  min-height: 42px;
+}
+.desk :is(input, textarea)::placeholder {
+  color: var(--dim);
+}
+.desk .find-thread button {
+  width: 36px;
+  min-height: 40px;
+  padding: 0;
+}
+.desk .find-thread svg {
+  width: 16px;
+}
+.desk .thread-list {
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.desk .thread-list > div {
+  border-radius: 11px;
+  gap: 2px;
+  padding-left: 2px;
+}
+.desk .thread-list > div:hover {
+  background: var(--soft);
+}
+.desk .thread-list .chosen {
+  background: var(--active);
+  color: var(--ice);
+}
+.desk .thread-list p {
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 4px 12px;
+}
+.desk .thread-list button {
+  font-size: 14px;
+  padding: 0 9px;
+  font-weight: 460;
+}
+.desk .thread-list button:first-child {
+  flex: 1;
+  min-width: 0;
+  justify-content: flex-start;
+}
+.desk .thread-list button:last-child {
+  color: var(--dim);
+  padding: 0 10px;
+}
+.desk .thread-list button:last-child:hover {
+  color: #cf4553;
+}
+.desk .thread-list svg {
+  width: 16px;
+}
+.desk .thread-list button span,
+.desk .room-name span,
+.desk .account small {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.desk .rail-end {
+  margin-top: 16px;
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+}
+.desk .account {
+  gap: 10px;
+  margin-top: 8px;
+  padding-left: 8px;
+}
+.desk .account > span {
+  display: grid;
+  place-items: center;
+  flex: none;
+  background: var(--active);
+  color: var(--ice);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  font-weight: 600;
+}
+.desk .account div {
+  min-width: 0;
+  flex: 1;
+}
+.desk .account b,
+.desk .room-name b {
+  font-size: 15px;
+  font-weight: 560;
+}
+.desk .account small {
+  font-size: 13px;
+  display: block;
+}
+.desk .room {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  isolation: isolate;
+  position: relative;
+  background: linear-gradient(var(--canvas), var(--sky) 160%);
+}
+.desk .room.empty-chat:before {
+  position: absolute;
+  content: "";
+  inset: 0;
+  z-index: -1;
+  background: var(--atlas-serra) bottom center/100% 56% no-repeat;
+  opacity: 0.75;
+  mask-image: linear-gradient(transparent 53%, #0002 70%, #000 100%);
+}
+.desk.midnight .empty-chat:before {
+  mix-blend-mode: screen;
+  opacity: 0.3;
+}
+.desk .roomtop {
+  padding: 0 clamp(16px, 2.8vw, 40px);
+  gap: 6px;
+  min-height: 76px;
+  border-bottom: 1px solid var(--line);
+}
+.desk .empty-chat .roomtop {
+  border: 0;
+}
+.desk .room-name {
+  min-width: 0;
+  gap: 10px;
+  margin-right: auto;
+  font-size: 15px;
+}
+.desk .room-name span {
+  color: var(--dim);
+}
+.desk .room-name svg {
+  width: 15px;
+  color: var(--dim);
+}
+.desk .roomtop .back-start,
+.desk .roomtop .close-example {
+  display: inline-flex;
+  align-items: center;
+  width: auto;
+  min-height: 44px;
+  padding: 0 12px;
+  color: var(--ice);
+  font-size: 14px;
+}
+.desk .empty-scroll {
+  overflow: auto;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 28px var(--margin) clamp(76px, 15svh, 164px);
+}
+.desk .start-panel {
+  width: min(100%, var(--measure));
+  margin: auto;
+}
+.desk .welcome {
+  text-align: center;
+  margin: 0 auto 30px;
+}
+.atlas-glyph {
+  display: inline-block;
+  width: 26px;
+  height: 26px;
+  flex: none;
+  background: var(--ice);
+  mask: url("/icon.svg") center / contain no-repeat;
+}
+.desk .welcome .atlas-glyph {
+  width: 54px;
+  height: 54px;
+  background: linear-gradient(135deg, #62a3ff, var(--ice) 70%);
+}
+.desk .welcome h1 {
+  font-size: clamp(38px, 4.4vw, 62px);
+  line-height: 1.1;
+  letter-spacing: -0.055em;
+  font-weight: 550;
+  margin: 12px 0 15px;
+}
+.desk .welcome em {
+  color: var(--ice);
+  font-size: 1.04em;
+}
+.desk .welcome p {
+  max-width: 50ch;
+  line-height: 1.5;
+  font-size: 17px;
+  text-wrap: balance;
+  margin: auto;
+}
+.desk .dock {
+  padding: 12px 0 8px;
+  margin: 0 auto;
+  width: min(calc(100% - 2 * var(--margin)), var(--measure));
+  flex: none;
+}
+.desk .start-panel .dock {
+  padding: 0;
+  width: 100%;
+}
+.desk .askbox {
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  margin: 0;
+  gap: 7px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+  padding: 14px;
+}
+.desk .askbox textarea {
+  color: var(--text);
+  font-size: 17px;
+  line-height: 1.52;
+  min-height: 62px;
+  max-height: clamp(90px, 23dvh, 238px);
+  field-sizing: content;
+  padding: 7px 8px;
+}
+.desk .askbox textarea:focus-visible {
+  border-radius: 10px;
+  outline-offset: 0;
+}
+.desk .asktoolbar {
+  gap: 7px;
+}
+.desk .asktoolbar .attach {
+  border: 1px solid var(--line);
+  color: var(--text);
+  background: var(--canvas);
+  min-height: 42px;
+  font-size: 14px;
+}
+.desk .submit {
+  background: #1b53c9;
+  color: white;
+  box-shadow: 0 4px 12px #0b43b328;
+  width: 44px;
+  height: 44px;
+}
+.desk .submit:hover:not(:disabled) {
+  background: #0f3fa3;
+}
+.desk .filetag {
+  background: var(--soft);
+  border-radius: 12px;
+  padding-inline: 12px;
+  gap: 8px;
+}
+.desk .filetag button {
+  font-size: 13px;
+  color: var(--ice);
+  padding-inline: 4px;
+}
+.desk .dockfoot {
+  justify-content: space-between;
+  gap: 12px;
+  padding: 2px 7px;
+}
+.desk .dockfoot small,
+.desk .dockfoot button {
+  font-size: 13px;
+  color: var(--dim);
+}
+.desk .dockfoot button {
+  padding: 0;
+  gap: 7px;
+  flex: none;
+  color: var(--ice);
+}
+.desk .dockfoot svg {
+  width: 16px;
+}
+.desk .dockfoot button:disabled {
+  color: var(--dim);
+  opacity: 0.84;
+}
+.desk .dock > small,
+.desk .chatwarning {
+  display: block;
+  margin: 0 0 9px;
+  font-size: 14px;
+  line-height: 1.4;
+  padding-inline: 6px;
+}
+.desk .chatwarning {
+  padding: 12px 14px;
+  background: var(--active);
+  border-radius: 12px;
+  color: var(--text);
+}
+.desk .quick-tools {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 14px;
+}
+.desk .quick-tools button {
+  min-height: 62px;
+  justify-content: flex-start;
+  gap: 11px;
+  padding: 10px 15px;
+  text-align: left;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  box-shadow: 0 3px 10px #0b428006;
+  border-radius: 16px;
+  font-size: 15px;
+  line-height: 1.3;
+}
+.desk .quick-tools button:hover {
+  transform: translateY(-2px);
+  border-color: var(--ice);
+}
+.desk .quick-tools button > svg:last-child {
+  margin-left: auto;
+  width: 16px;
+  color: var(--dim);
+}
+.desk .example-link {
+  margin: 14px auto 0;
+  font-size: 14px;
+  color: var(--ice);
+  background: var(--canvas);
+  border-radius: 23px;
+}
+.desk .example-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.desk .timeline {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+}
+.desk .feed {
+  height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 34px var(--margin) 12px;
+}
+.desk .reading {
+  max-width: var(--measure);
+  margin: auto;
+}
+.desk .chat-turn {
+  border: 0;
+  padding: 0;
+  line-height: 1.7;
+  font-size: 17px;
+  overflow-wrap: anywhere;
+  margin-bottom: 26px;
+}
+.desk .chat-turn.user {
+  background: var(--active);
+  margin-left: auto;
+  width: fit-content;
+  max-width: 84%;
+  border-radius: 20px 20px 5px 20px;
+  padding: 14px 20px;
+}
+.desk .message-text {
+  white-space: pre-wrap;
+}
+.desk .speaker,
+.desk .preparing {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 10px;
+  font-weight: 620;
+  color: var(--ice);
+}
+.desk .example-note {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  justify-content: center;
+  margin-bottom: 32px;
+  color: var(--dim);
+  font-size: 14px;
+}
+.desk .example-note:before,
+.desk .example-note:after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+.desk .chat-turn summary {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--ice);
+  min-height: 40px;
+}
+.desk .chat-turn details p {
+  max-height: 200px;
+  overflow: auto;
+  white-space: pre-wrap;
+  font-size: 15px;
+  margin: 0;
+}
+.desk .replyactions,
+.desk .chat-sources {
+  flex-wrap: wrap;
+  gap: 16px;
+  display: flex;
+  align-items: center;
+  margin-top: 10px;
+}
+.desk .chat-sources a,
+.desk .replyactions button {
+  display: inline-flex;
+  align-items: center;
+  font-size: 14px;
+  gap: 6px;
+  color: var(--ice);
+  min-height: 44px;
+  padding: 0;
+}
+.desk .replyactions {
+  border-top: 1px solid var(--line);
+  gap: 20px;
+}
+.desk .replyactions button {
+  color: var(--dim);
+}
+.desk .replyactions button:hover,
+.desk .chat-sources a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  background: none;
+}
+.desk .replyactions svg,
+.desk .chat-sources svg {
+  width: 16px;
+}
+.desk .latest {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  translate: -50% 0;
+  border-radius: 50%;
+  width: 44px;
+  background: var(--rail);
+  box-shadow: var(--shadow);
+  border: 1px solid var(--line);
+}
+.desk dialog.chat-drawer {
+  max-height: 100dvh;
+  height: 100dvh;
+  width: min(88vw, 316px);
+  margin: 0 auto 0 0;
+  padding: 0;
+  max-width: none;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+  background: var(--rail);
+  color: var(--text);
+}
+.desk .chat-drawer .chat-rail {
+  height: 100%;
+}
+@media (min-width: 901px) and (max-width: 1080px) {
+  .desk {
+    grid-template-columns: 244px minmax(0, 1fr);
+    --margin: 26px;
+  }
+  .desk .quick-tools button {
+    font-size: 14px;
+    padding: 10px;
+    gap: 8px;
+  }
+  .desk .quick-tools button > svg:last-child {
+    display: none;
+  }
+}
+@media (max-width: 900px) {
+  .desk {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .desk > aside.chat-rail,
+  .desk .for-desktop {
+    display: none;
+  }
+  .desk .for-phone {
+    display: flex;
+  }
+  .desk .roomtop {
+    padding: 0 12px;
+    min-height: 64px;
+  }
+  .desk .room-name {
+    gap: 5px;
+  }
+  .desk .room-name span,
+  .desk .room-name b {
+    font-size: 14px;
+  }
+}
+@media (max-width: 680px) {
+  .desk {
+    --margin: 16px;
+  }
+  .desk .roomtop {
+    padding: 0 6px;
+    gap: 0;
+    min-height: 60px;
+  }
+  .desk .room-name span,
+  .desk .room-name svg {
+    display: none;
+  }
+  .desk .roomtop .close-example,
+  .desk .roomtop .back-start {
+    font-size: 13px;
+    padding: 0 6px;
+  }
+  .desk .empty-scroll {
+    padding-block: 22px 68px;
+  }
+  .desk .welcome {
+    margin-bottom: 22px;
+  }
+  .desk .welcome h1 {
+    font-size: clamp(32px, 8.7vw, 44px);
+    margin: 8px 0 12px;
+  }
+  .desk .welcome p {
+    font-size: 15px;
+    max-width: 36ch;
+  }
+  .desk .welcome .atlas-glyph {
+    width: 43px;
+    height: 43px;
+  }
+  .desk .askbox {
+    padding: 10px;
+    gap: 4px;
+    border-radius: 19px;
+  }
+  .desk .askbox textarea {
+    font-size: 16px;
+    min-height: 62px;
+  }
+  .desk .asktoolbar {
+    gap: 0;
+  }
+  .desk .asktoolbar .attach {
+    font-size: 0;
+    padding: 0;
+    gap: 0;
+    width: 44px;
+    flex: none;
+  }
+  .desk .quick-tools {
+    grid-template-columns: 1fr;
+    gap: 7px;
+    margin-top: 8px;
+  }
+  .desk .quick-tools button {
+    min-height: 48px;
+    font-size: 14px;
+    border-radius: 14px;
+    padding-block: 6px;
+  }
+  .desk .example-link {
+    margin-top: 10px;
+  }
+  .desk .dockfoot {
+    padding: 6px 1px;
+    gap: 10px;
+  }
+  .desk .dockfoot small,
+  .desk .dockfoot button {
+    font-size: 12px;
+    line-height: 1.35;
+  }
+  .desk .dockfoot button {
+    gap: 4px;
+  }
+  .desk .dock {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .desk .chat-turn {
+    font-size: 16px;
+    margin-bottom: 20px;
+  }
+  .desk .chat-turn.user {
+    max-width: 92%;
+    padding: 12px 16px;
+  }
+  .desk .feed {
+    padding-top: 20px;
+  }
+  .desk .example-note {
+    font-size: 13px;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+  .desk .replyactions,
+  .desk .chat-sources {
+    gap: 13px;
+    margin-top: 6px;
+  }
+  .desk .room.empty-chat:before {
+    background-size: auto 43%;
+  }
+  .desk .chatwarning {
+    font-size: 13px;
+    padding: 9px;
+  }
+  .desk .filetag {
+    padding-inline: 6px;
+    gap: 5px;
+  }
+}
+@media (max-height: 565px) {
+  .desk .chat-rail > * {
+    flex-shrink: 0;
+  }
+  .desk .roomtop {
+    min-height: 48px;
+  }
+  .desk .dock .askbox textarea {
+    min-height: 38px;
+    max-height: 66px;
+  }
+  .desk .dockfoot {
+    padding-block: 0;
+  }
+  .desk .dock {
+    padding-block: 3px;
+  }
+  .desk .room:not(.empty-chat) {
+    overflow: auto;
+  }
+  .desk .timeline {
+    min-height: 118px;
+  }
+}

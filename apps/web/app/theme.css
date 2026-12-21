@@ -1,0 +1,343 @@
+/* Keep both sky layers clipped to the same circular hit target. */
+.landing .topactions .atlas-theme,
+.desk .roomtop button.atlas-theme {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 50%;
+  border: 1px solid #fff9;
+  box-shadow:
+    0 2px 9px #0b255e21,
+    inset 0 0 0 1px #4f8dd42b;
+  cursor: pointer;
+}
+.atlas-theme [data-body="sun"] {
+  color: #ffec95;
+  filter: drop-shadow(0 1px 2px #ff8c24);
+}
+.atlas-theme [data-body="moon"] {
+  color: #fff1ba;
+  filter: drop-shadow(0 0 5px #ffd36975);
+}
+button.atlas-theme [data-body] svg {
+  width: 54%;
+  height: 54%;
+  color: inherit;
+  stroke-width: 2.1;
+}
+.atlas-theme [data-body="sun"] svg {
+  fill: #ffb329;
+}
+button.atlas-theme[data-state="dark"] {
+  border-color: #8bb6ff78;
+}
+button.atlas-theme:hover {
+  filter: brightness(1.08);
+}
+button.atlas-theme:focus-visible {
+  outline: 3px solid #4589fa;
+  outline-offset: 3px;
+}
+@media (min-width: 961px) {
+  .landing .topbar .topactions {
+    gap: clamp(12px, 1.2vw, 20px);
+    white-space: nowrap;
+  }
+  .landing .topbar #navigation {
+    max-width: calc(100% - 405px);
+  }
+}
+@media (min-width: 1160px) {
+  .landing .topbar {
+    grid-template-columns: 1fr min(55%, 710px) minmax(288px, 1fr);
+    column-gap: 18px;
+  }
+  .landing .topbar #navigation {
+    max-width: none;
+  }
+}
+@media (max-width: 400px) {
+  .landing .topbar .topactions {
+    gap: 6px;
+  }
+  .landing .topbar .topactions .cta {
+    padding-inline: 12px;
+  }
+}
+@media (max-width: 365px) {
+  .landing .topbar .topactions .cta svg {
+    display: none;
+  }
+  .landing .topbar .logo {
+    font-size: 23px;
+    gap: 3px;
+  }
+  .landing .topbar .logo svg {
+    width: 27px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .atlas-theme[data-state="dark"] [data-star] {
+    animation-name: atlas-twinkle;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+  }
+  @keyframes atlas-twinkle {
+    0%,
+    100% {
+      opacity: 0.35;
+    }
+    50% {
+      opacity: 1;
+    }
+  }
+  .landing,
+  .landing .fld-intro :is(h1, em, p, .askbox, .audiences),
+  .landing .fld-sky::after {
+    transition:
+      background-color 0.55s,
+      color 0.5s,
+      border-color 0.45s,
+      filter 0.65s,
+      opacity 0.65s;
+  }
+  .landing .fld-grass {
+    transition: filter 0.65s;
+  }
+}
+.landing .fld-sky::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 70%, #123f68eb, #07162efc 88%);
+  opacity: 0;
+}
+[data-atlas-night] .landing .fld-sky::after {
+  opacity: 1;
+}
+[data-atlas-night] body,
+[data-atlas-night] .landing {
+  background: #081629;
+}
+[data-atlas-night] .landing {
+  --ink: #f1f6ff;
+  --muted: #bfd1e7;
+  --blue: #9ec7ff;
+  --line: #324966;
+  --night-panel: #102642;
+  --night-raised: #1c385c;
+  color: var(--ink);
+}
+[data-atlas-night] .landing .topbar .logo,
+[data-atlas-night] .landing .topbar .login,
+[data-atlas-night] .landing .fld-intro .home-profile h1 {
+  color: var(--ink);
+}
+[data-atlas-night] .landing .topbar .logo svg,
+[data-atlas-night] .landing .fld-intro .home-offer svg,
+[data-atlas-night] .landing .fld .fld-intro .home-profile h1 em,
+[data-atlas-night] .landing .fld .demolinks a svg,
+[data-atlas-night] .landing .section :is(h1, h2) em {
+  color: var(--blue);
+}
+[data-atlas-night] .landing .menu-shade {
+  background: #071526cb;
+}
+[data-atlas-night] .landing .topbar .topactions button.compact,
+[data-atlas-night] .landing .topbar .phone-links,
+[data-atlas-night]
+  .landing
+  .fld
+  :is(.fld-scroll, .fld-hint, .home-offer, .audiences) {
+  color: var(--ink);
+  background: var(--night-panel);
+  border-color: #93beff45;
+}
+[data-atlas-night] .landing .phone-links button {
+  color: var(--ink);
+}
+[data-atlas-night] .landing .phone-links :is(.phone-login, button:active) {
+  background: var(--night-raised);
+}
+[data-atlas-night] .landing main .hero.home-hero.fld,
+[data-atlas-night] .landing .fld .fld-back {
+  background: #081629;
+}
+[data-atlas-night] .landing .fld-front {
+  box-shadow: 0 0 0 40px #081629;
+}
+[data-atlas-night] .landing .fld-grass {
+  filter: brightness(0.47) saturate(0.62) hue-rotate(76deg);
+}
+[data-atlas-night] .landing .fld .fld-walk,
+[data-atlas-night] .landing .fld .fld-heading {
+  background: transparent;
+}
+[data-atlas-night] .landing .fld .fld-heading em {
+  color: var(--ink);
+}
+[data-atlas-night] .landing .home-hero .hero__window.app-frame {
+  border-color: #395880;
+  box-shadow:
+    0 0 0 6px #769dd133,
+    0 18px 42px #0003;
+}
+[data-atlas-night]
+  .landing
+  .fld
+  .fld-intro
+  :is(
+    .hero__lead,
+    .audiences button,
+    .assistant-title,
+    .composer-title,
+    .composer-title span,
+    .demolinks a
+  ) {
+  color: var(--muted);
+}
+[data-atlas-night] .landing .fld .audiences button[aria-pressed="true"] {
+  color: white;
+}
+[data-atlas-night] .landing .audiences .audience-highlight,
+[data-atlas-night]
+  .landing
+  .audiences:not([data-indicator])
+  button[aria-pressed="true"] {
+  background: #29538c;
+  box-shadow: inset 0 1px #b5d6ff40;
+  border-color: transparent;
+}
+[data-atlas-night] .landing .fld .fld-intro .askbox {
+  background: #0e213bee;
+  border-color: #6684a875;
+  box-shadow:
+    0 20px 48px -18px #0006,
+    0 0 0 4px #aad6ff10;
+}
+[data-atlas-night] .landing .fld .fld-intro .askbox:focus-within {
+  border-color: var(--blue);
+}
+[data-atlas-night] .landing .fld .askbox .attach {
+  background: var(--night-raised);
+  color: var(--ink);
+  border-color: var(--line);
+}
+[data-atlas-night] .landing .askbox textarea {
+  color: var(--ink);
+  background: transparent;
+}
+[data-atlas-night] .landing .askbox textarea::placeholder {
+  color: #a7bedc;
+}
+[data-atlas-night] .landing .fld .fld-panel {
+  background: var(--night-panel);
+  border-color: var(--line);
+}
+[data-atlas-night] .landing .fld .fld-tabs button {
+  color: var(--muted);
+}
+[data-atlas-night] .landing .fld .fld-tabs button[aria-selected="true"],
+[data-atlas-night] .landing .fld .fld-heading span {
+  color: var(--blue);
+}
+[data-atlas-night] .landing .fld .fld-copy p {
+  color: var(--muted);
+}
+[data-atlas-night] .landing.inside-page::before,
+[data-atlas-night] .landing.inside-page:has(.atlas-guide)::before {
+  background: radial-gradient(ellipse at top right, #16385e, transparent 75%);
+}
+[data-atlas-night] .landing.inside-page main > section:first-child::before {
+  opacity: 0.09;
+}
+[data-atlas-night] .landing #minuta,
+[data-atlas-night]
+  .landing
+  :is(.resources, .references, .people, .atlas-guide, .academy),
+[data-atlas-night] .landing #como-funciona,
+[data-atlas-night] .landing .resources .help-strip {
+  background: linear-gradient(145deg, #0c2039, #081629);
+  border-color: var(--line);
+}
+[data-atlas-night]
+  .landing
+  #como-funciona
+  .workflow
+  button[aria-pressed="true"] {
+  background: linear-gradient(95deg, #203e62a1, transparent);
+}
+[data-atlas-night] .landing .workflow button > span:first-child {
+  background: var(--night-raised);
+  border-color: var(--line);
+  color: var(--ink);
+}
+[data-atlas-night]
+  .landing
+  .workflow
+  button[aria-pressed="true"]
+  > span:first-child {
+  background: #215acf;
+}
+[data-atlas-night] .landing #minuta .draft-stage {
+  background: #0b1d34;
+}
+[data-atlas-night] .landing .study-links a,
+[data-atlas-night] .landing #minuta .draft-advice strong,
+[data-atlas-night] .landing .questions .subaction,
+[data-atlas-night] .landing #como-funciona .walk-actions a {
+  color: var(--blue);
+}
+[data-atlas-night] .landing #como-funciona .workflow .walk-detail span,
+[data-atlas-night] .landing #minuta .draft-intro p,
+[data-atlas-night] .landing #minuta .draft-advice {
+  color: var(--muted);
+}
+[data-atlas-night] .landing .resources-heading .cta {
+  background: #215acf;
+  color: white;
+}
+[data-atlas-night]
+  .landing
+  :is(.help-topics button, .compare-action, .help-search, .help-search input) {
+  background: var(--night-panel);
+  border-color: var(--line);
+  color: var(--ink);
+}
+[data-atlas-night] .landing .help-search input::placeholder {
+  color: var(--muted);
+}
+[data-atlas-night]
+  .landing
+  .help-topics
+  button:is(:hover, [aria-pressed="true"]) {
+  background: #2255bc;
+}
+/* Preserve the paper palette inside document previews and self-contained cards. */
+[data-atlas-night]
+  .landing
+  :is(
+    .app-frame,
+    .fld-illustration,
+    .stepfile,
+    .guide-paper,
+    .answers,
+    .course,
+    .coin-picker,
+    #comparison,
+    .help-strip form,
+    .people figure
+  ) {
+  --ink: #0b213e;
+  --muted: #405573;
+  --blue: #154cd5;
+  --line: #d7e2f1;
+  --dim: var(--muted);
+  --ice: var(--blue);
+  color: var(--ink);
+}

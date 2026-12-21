@@ -1,0 +1,457 @@
+/* Atlas chat — keep the writing surface quiet while the surrounding UI moves. */
+.desk {
+  --measure: 810px;
+  --ink-blue: #174fc7;
+  --frost: color-mix(in srgb, var(--panel) 86%, transparent);
+  --rim: color-mix(in srgb, var(--ice) 18%, var(--panel));
+}
+.desk.midnight {
+  --ink-blue: #92c4ff;
+}
+.desk .room.empty-chat {
+  background:
+    radial-gradient(ellipse 42% 48% at 50% 33%, var(--panel), transparent 100%),
+    linear-gradient(175deg, var(--sky), var(--canvas) 59%, var(--active));
+}
+.desk .room.empty-chat:before {
+  opacity: 0.85;
+  mask-image: linear-gradient(transparent 47%, #0002 65%, #000 100%);
+}
+.desk.midnight .room.empty-chat:before {
+  opacity: 0.29;
+}
+.desk .empty-scroll {
+  padding-block: clamp(10px, 2svh, 30px) clamp(28px, 10svh, 136px);
+}
+.desk .welcome {
+  margin-bottom: clamp(20px, 3.05svh, 32px);
+}
+.desk .welcome h1 {
+  margin: 10px 0 11px;
+  font-size: clamp(42px, 4.5vw, 68px);
+  text-wrap: balance;
+}
+.desk .welcome p {
+  max-width: 54ch;
+  font-size: 16px;
+  line-height: 1.52;
+}
+.desk .chat-sky {
+  display: grid;
+  place-items: center;
+  position: relative;
+  isolation: isolate;
+  width: min(252px, 70%);
+  height: clamp(78px, 11svh, 98px);
+  margin: auto;
+  color: var(--ink-blue);
+  pointer-events: none;
+}
+.desk .chat-sky:before {
+  position: absolute;
+  content: "";
+  inset: -34% -24%;
+  z-index: -1;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--ice) 14%, transparent),
+    transparent
+  );
+}
+.desk .chat-orbits {
+  position: absolute;
+  height: 100%;
+  width: 100%;
+  left: 0;
+  top: 0;
+  z-index: -1;
+  overflow: visible;
+}
+.desk .welcome .atlas-glyph {
+  width: 50px;
+  height: 50px;
+  background: linear-gradient(145deg, #75b0ff 8%, #1c5bdc 46%, #103ba4);
+}
+.desk.midnight .welcome .atlas-glyph {
+  background: linear-gradient(145deg, #fff, #98caff 52%, #5797ff);
+}
+.desk .chat-emblem {
+  filter: drop-shadow(0 6px 8px #326dd735);
+}
+.desk .chat-rail {
+  background: linear-gradient(
+    177deg,
+    color-mix(in srgb, var(--soft) 41%, var(--rail)),
+    var(--rail) 52%,
+    var(--canvas)
+  );
+}
+.desk .newturn,
+.desk button.newturn:hover:not(:disabled) {
+  background: linear-gradient(107deg, #2262e6, #1545bc) #184bc5;
+  transition: filter 180ms, box-shadow 180ms;
+  box-shadow:
+    inset 0 1px #ffffff40,
+    0 7px 16px -7px #144cc164;
+}
+.desk .newturn:is(:hover, :focus-visible):not(:disabled) {
+  filter: brightness(0.94);
+  box-shadow: inset 0 1px #ffffff40, 0 8px 20px -6px #144cc182;
+}
+.desk button.newturn:active:not(:disabled) {
+  filter: brightness(0.86);
+}
+.desk .rail-actions button:is(:hover, :focus-visible) svg,
+.desk .rail-end button:is(:hover, :focus-visible) svg {
+  color: var(--ice);
+}
+.desk .roomtop .chat-theme,
+.desk .roomtop .back-start,
+.desk .roomtop .close-example {
+  border-radius: 24px;
+  background: var(--frost);
+  border: 1px solid var(--line);
+}
+.desk .roomtop .chat-theme {
+  width: 42px;
+  min-height: 42px;
+}
+.desk .roomtop :is(.back-start, .close-example) {
+  min-height: 42px;
+  padding: 0 17px;
+}
+.desk .askbox {
+  border: 1px solid var(--rim);
+  border-radius: 25px;
+  background: var(--panel);
+  box-shadow:
+    0 0 0 5px color-mix(in srgb, var(--panel) 48%, transparent),
+    0 20px 54px -19px #16449136,
+    0 3px 8px #0a337d0b;
+}
+.desk .askbox:focus-within {
+  border-color: var(--ink-blue);
+  box-shadow:
+    0 0 0 5px color-mix(in srgb, var(--ice) 11%, transparent),
+    0 18px 48px -16px #16449144;
+}
+.desk .askbox textarea {
+  padding-inline: 9px;
+}
+.desk .asktoolbar .attach {
+  background: var(--soft);
+  border-color: transparent;
+}
+.desk .asktoolbar .submit {
+  background: linear-gradient(135deg, #2770ff, #1139a8);
+  box-shadow:
+    inset 0 1px #ffffff66,
+    0 5px 14px -4px #0b46aa77;
+}
+.desk .dockfoot {
+  padding-top: 5px;
+}
+.desk .chat-connection {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.desk .chat-connection:before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  background: var(--dim);
+  border-radius: 50%;
+  flex: none;
+}
+.desk .chat-connection[data-online="true"]:before {
+  background: #0d9b79;
+  box-shadow: 0 0 0 3px #17a47c19;
+}
+.desk .quick-tools {
+  margin-top: 12px;
+  gap: 13px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.desk .quick-tools button {
+  --accent: #245cd3;
+  --bright: #6aa3ff;
+  position: relative;
+  min-height: 85px;
+  gap: 13px;
+  padding: 13px 14px 13px 16px;
+  background: linear-gradient(
+    120deg,
+    color-mix(in srgb, var(--accent) 6%, var(--panel)),
+    var(--frost) 74%
+  );
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow:
+    inset 0 1px #ffffff20,
+    0 10px 25px -15px #08265742;
+}
+.desk .quick-tools [data-tool="1"] {
+  --accent: #047b75;
+  --bright: #32c4ae;
+}
+.desk .quick-tools [data-tool="2"] {
+  --accent: #8244c0;
+  --bright: #c092f2;
+}
+.desk .quick-tools button:is(:hover, :focus-visible) {
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--line));
+  box-shadow: 0 14px 30px -18px
+    color-mix(in srgb, var(--accent) 55%, transparent);
+}
+.desk .tool-art {
+  width: 37px;
+  height: 41px;
+  position: relative;
+  flex: none;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  color: white;
+}
+.desk .tool-art:before,
+.desk .tool-art:after {
+  z-index: -1;
+  position: absolute;
+  content: "";
+  inset: 1px 2px;
+  border-radius: 9px;
+}
+.desk .tool-art:before {
+  transform: rotate(-13deg) translate(-3px, -2px);
+  background: var(--bright);
+  opacity: 0.52;
+}
+.desk .tool-art:after {
+  background: linear-gradient(142deg, var(--bright) -8%, var(--accent) 76%);
+  box-shadow:
+    inset 0 1px 2px #ffffff88,
+    0 4px 9px -4px var(--accent);
+  transform: rotate(6deg);
+}
+.desk .tool-art svg {
+  height: 20px;
+  width: 20px;
+  transform: rotate(6deg);
+  stroke-width: 1.65;
+}
+.desk .tool-caption {
+  display: grid;
+  gap: 4px;
+  letter-spacing: -0.023em;
+  font-weight: 590;
+}
+.desk .tool-caption small {
+  font-weight: 400;
+  font-size: 13px;
+  letter-spacing: -0.01em;
+}
+.desk .example-link {
+  border: 1px solid var(--line);
+  background: var(--frost);
+  margin-top: 19px;
+  padding-inline: 18px;
+}
+.desk .chat-turn.user {
+  background: linear-gradient(115deg, #215ed0, #1549b6);
+  color: white;
+  box-shadow: 0 8px 18px -12px #114aab66;
+  max-width: min(86%, 62ch);
+}
+.desk .chat-turn.assistant {
+  padding: 0 4px;
+}
+.desk .chat-turn.assistant .speaker {
+  font-size: 17px;
+  gap: 11px;
+  letter-spacing: -0.03em;
+  margin-bottom: 13px;
+}
+.desk .speaker .atlas-glyph {
+  width: 28px;
+  height: 28px;
+}
+.desk .chat-sources {
+  gap: 8px;
+  margin: 18px 0 14px;
+}
+.desk .chat-sources a {
+  padding: 7px 13px;
+  min-height: 39px;
+  line-height: 1.35;
+  border: 1px solid var(--rim);
+  background: var(--panel);
+  border-radius: 12px;
+}
+.desk .replyactions {
+  padding-top: 5px;
+}
+.desk .room:not(.empty-chat) .dock {
+  padding-top: 20px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .desk .tool-art:before,
+  .desk .tool-art:after,
+  .desk .tool-art svg,
+  .desk .askbox .submit svg,
+  .desk .rail-actions svg,
+  .desk .rail-end button svg,
+  .desk .newturn svg {
+    transition: transform 0.38s var(--settle);
+  }
+  .desk .quick-tools button:is(:hover, :focus-visible) .tool-art:before {
+    transform: translate(-5px, -2px) rotate(-23deg);
+  }
+  .desk .quick-tools button:is(:hover, :focus-visible) .tool-art:after,
+  .desk .quick-tools button:is(:hover, :focus-visible) .tool-art svg {
+    transform: rotate(11deg) translate(2px, -3px);
+  }
+  .desk .askbox .submit:hover svg {
+    transform: translateY(-2px);
+  }
+  .desk .rail-actions button:hover svg,
+  .desk .rail-end button:hover svg {
+    transform: translateX(2px) rotate(-7deg);
+  }
+  .desk .newturn:hover svg {
+    transform: rotate(90deg);
+  }
+}
+@media (min-width: 681px) and (max-width: 1110px) {
+  .desk .quick-tools button {
+    padding-inline: 11px;
+    gap: 9px;
+    font-size: 14px;
+  }
+  .desk .quick-tools button > svg:last-child {
+    display: none;
+  }
+  .desk .tool-art {
+    width: 32px;
+    height: 36px;
+  }
+}
+@media (max-width: 680px) {
+  .desk .empty-scroll {
+    padding-block: 12px 38px;
+  }
+  .desk .welcome {
+    margin-bottom: 21px;
+  }
+  .desk .chat-sky {
+    height: 69px;
+  }
+  .desk .welcome .atlas-glyph {
+    width: 38px;
+    height: 38px;
+  }
+  .desk .welcome p {
+    font-size: 15px;
+  }
+  .desk .welcome h1 {
+    font-size: clamp(33px, 9.9vw, 44px);
+    margin: 8px auto 12px;
+  }
+  .desk .roomtop .chat-theme {
+    border: none;
+    background: none;
+  }
+  .desk .roomtop :is(.back-start, .close-example) {
+    padding-inline: 12px;
+  }
+  .desk .askbox {
+    border-radius: 21px;
+  }
+  .desk .quick-tools {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin-top: 5px;
+  }
+  .desk .quick-tools button {
+    min-height: 54px;
+    padding: 8px 15px;
+    border-radius: 15px;
+  }
+  .desk .tool-art {
+    height: 31px;
+    width: 28px;
+  }
+  .desk .tool-art:before,
+  .desk .tool-art:after {
+    border-radius: 6px;
+  }
+  .desk .tool-art svg {
+    width: 16px;
+    height: 16px;
+  }
+  .desk .tool-caption small {
+    display: none;
+  }
+  .desk .example-link {
+    margin-top: 14px;
+    font-size: 13px;
+  }
+  .desk .chat-sources a {
+    font-size: 13px;
+  }
+  .desk .chat-turn.assistant {
+    padding-inline: 1px;
+  }
+}
+.desk .close-example svg {
+  display: none;
+}
+@media (max-width: 430px) {
+  .desk .roomtop .close-example {
+    width: 42px;
+    padding: 0;
+    justify-content: center;
+  }
+  .desk .roomtop .close-example span,
+  .desk .tools-available {
+    display: none;
+  }
+  .desk .close-example svg {
+    display: block;
+  }
+  .desk .room.empty-chat:before {
+    mask-image: linear-gradient(transparent 58%, #0002 71%, #000 100%);
+  }
+}
+@media (max-width: 360px) {
+  .desk .chat-connection:before {
+    display: none;
+  }
+  .desk .room-name {
+    min-width: 0;
+  }
+}
+@media (max-height: 740px) {
+  .desk .empty-scroll {
+    padding-block: 6px 18px;
+  }
+  .desk .chat-sky {
+    height: 60px;
+  }
+  .desk .welcome {
+    margin-bottom: 17px;
+  }
+  .desk .welcome h1 {
+    margin: 4px auto 8px;
+  }
+  .desk .welcome .atlas-glyph {
+    width: 36px;
+    height: 36px;
+  }
+  .desk .quick-tools {
+    margin-top: 0;
+  }
+  .desk .example-link {
+    margin-top: 10px;
+  }
+}

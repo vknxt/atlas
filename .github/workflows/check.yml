@@ -1,0 +1,33 @@
+name: Verificar
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [24, 26]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci --ignore-scripts && node worker.mjs
+      - run: npm audit --omit=dev --audit-level=high
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:security
+      - run: npm run e2e
+      - name: Validar HTTPS híbrido com certificado temporário
+        run: |
+          umask 077
+          export ATLAS_TLS_CERT="$RUNNER_TEMP/test-atlas.pem"
+          export ATLAS_TLS_KEY="$RUNNER_TEMP/test-atlas-key.pem"
+          openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:P-256 -nodes -days 1 -subj "/CN=localhost" -addext "subjectAltName=DNS:localhost,IP:127.0.0.1" -addext "basicConstraints=critical,CA:FALSE" -keyout "$ATLAS_TLS_KEY" -out "$ATLAS_TLS_CERT"
+          npm run test:https

@@ -1,0 +1,172 @@
+.swarm-trigger,
+.swarm-item {
+  --swarm-ink: color-mix(in srgb, var(--swarm-color) 82%, #081c3b);
+  --swarm-tint: color-mix(in srgb, var(--swarm-color) 8%, white);
+}
+.swarm-trigger[data-dark="true"],
+.swarm-layer[data-dark="true"] .swarm-item {
+  --swarm-ink: color-mix(in srgb, var(--swarm-color) 42%, white);
+  --swarm-tint: color-mix(in srgb, var(--swarm-color) 22%, #11213a);
+}
+.asktoolbar button.swarm-trigger {
+  flex: none;
+  gap: 7px;
+  padding: 0 12px;
+  min-height: 42px;
+  border: 1px solid color-mix(in srgb, var(--swarm-color) 15%, transparent);
+  border-radius: 24px;
+  background: var(--swarm-tint);
+  color: var(--swarm-ink);
+  font-weight: 550;
+  letter-spacing: -0.015em;
+  transition:
+    background 0.2s,
+    border-color 0.2s,
+    box-shadow 0.2s,
+    color 0.2s;
+}
+.asktoolbar button.swarm-trigger:hover:not(:disabled),
+.asktoolbar button.swarm-trigger[aria-expanded="true"] {
+  transform: none;
+  border-color: color-mix(in srgb, var(--swarm-color) 60%, transparent);
+  background: var(--swarm-tint);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--swarm-color) 10%, transparent);
+}
+.asktoolbar button.swarm-trigger:focus-visible {
+  outline: 2px solid var(--swarm-ink);
+  outline-offset: 2px;
+}
+.asktoolbar .swarm-trigger svg:first-child {
+  width: 17px;
+  height: 17px;
+  animation: swarm-in 0.32s ease-out;
+}
+.asktoolbar .swarm-trigger svg:last-child {
+  width: 14px;
+  height: 14px;
+  transition: transform 0.28s ease;
+}
+.swarm-trigger[aria-expanded="true"] svg:last-child {
+  transform: rotate(180deg);
+}
+.asktoolbar button.swarm-trigger {
+  -webkit-tap-highlight-color: transparent;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .swarm-trigger span {
+    animation: swarm-label 0.28s ease-out;
+  }
+}
+@keyframes swarm-label {
+  from {
+    opacity: 0.35;
+    transform: translateY(2px);
+    filter: blur(2px);
+  }
+}
+@keyframes swarm-in {
+  from {
+    opacity: 0.25;
+    transform: scale(0.72) rotate(-18deg);
+  }
+}
+.swarm-layer {
+  position: fixed;
+  z-index: 1050;
+  width: min(250px, calc(100vw - 20px));
+  --swarm-paper: #fff;
+  --swarm-line: #d6e2f5;
+  --swarm-text: #112746;
+  --swarm-muted: #53657f;
+  --swarm-hover: #f4f7fd;
+  --swarm-shadow: 0 16px 42px -12px #0a2f6d40, 0 3px 9px #0d326012;
+  font-family: "Host Grotesk Variable", Arial, sans-serif;
+}
+.swarm-layer[data-dark="true"] {
+  --swarm-paper: #12213a;
+  --swarm-line: #304664;
+  --swarm-text: #f3f7ff;
+  --swarm-muted: #b4c4da;
+  --swarm-hover: #203451;
+  --swarm-shadow: 0 18px 46px -10px #020915bb;
+}
+.swarm-layer[data-phase="closing"] {
+  pointer-events: none;
+}
+.swarm-list {
+  position: relative;
+  background: var(--swarm-paper);
+  box-shadow: var(--swarm-shadow);
+  border: 1px solid var(--swarm-line);
+  padding: 6px;
+  border-radius: 19px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.swarm-item {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) 18px;
+  align-items: center;
+  gap: 11px;
+  min-height: 58px;
+  border-radius: 13px;
+  padding: 8px 10px;
+  user-select: none;
+  color: var(--swarm-text);
+  cursor: pointer;
+  transition: background-color 0.14s;
+}
+.swarm-item strong,
+.swarm-item small {
+  display: block;
+  line-height: 1.35;
+}
+.swarm-item strong {
+  font-size: 15px;
+  font-weight: 590;
+  letter-spacing: -0.018em;
+}
+.swarm-item small {
+  font-size: 12.5px;
+  font-weight: 430;
+  color: var(--swarm-muted);
+  margin-top: 2px;
+}
+.swarm-symbol {
+  display: grid;
+  place-items: center;
+  height: 34px;
+  border-radius: 11px;
+  background: var(--swarm-tint);
+  color: var(--swarm-ink);
+}
+.swarm-item[data-current="true"] {
+  background: var(--swarm-hover);
+}
+.swarm-item[aria-selected="true"] {
+  color: var(--swarm-ink);
+  background: var(--swarm-tint);
+}
+.swarm-item[aria-selected="true"] .swarm-symbol {
+  background: var(--swarm-color);
+  color: white;
+}
+.swarm-item[data-current="true"]:not([aria-selected="true"]) {
+  box-shadow: inset 0 0 0 1px var(--swarm-line);
+}
+@media (max-width: 680px) {
+  .asktoolbar button.swarm-trigger {
+    gap: 6px;
+    padding-inline: 10px;
+    min-height: 44px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .asktoolbar button.swarm-trigger,
+  .asktoolbar .swarm-trigger svg,
+  .swarm-item {
+    animation: none !important;
+    transition: none !important;
+  }
+}

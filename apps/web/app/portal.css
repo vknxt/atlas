@@ -1,0 +1,102 @@
+[hidden] {
+  display: none !important;
+}
+.askbox {
+  background: linear-gradient(122deg, #141f32f5, #0e1928f5);
+  border-radius: 21px;
+  box-shadow:
+    0 14px 48px #0003,
+    inset 0 1px #ffffff09;
+  border: 1px solid #425575;
+  padding: 15px;
+  gap: 10px;
+  margin-top: 32px;
+}
+.askbox:focus-within {
+  border-color: #98caff;
+}
+.askbox textarea {
+  display: block;
+  padding: 5px 6px;
+  resize: none;
+  min-height: 60px;
+  line-height: 1.55;
+  border: none;
+  font-size: 17px;
+  color: white;
+  background: transparent;
+  outline: none;
+  box-shadow: none;
+}
+.askbox textarea::placeholder {
+  color: #a3b4cd;
+  opacity: 1;
+}
+.asktoolbar,
+.filetag,
+.home-choices,
+.dockfoot,
+.roomtop,
+.replyactions {
+  display: flex;
+  align-items: center;
+}
+.asktoolbar {
+  gap: 6px;
+}
+.asktoolbar button {
+  font-size: 14px;
+  min-height: 42px;
+}
+.asktoolbar .attach {
+  background: #ffffff08;
+  border: 1px solid #b7cbf233;
+  color: #d9e4f6;
+  border-radius: 24px;
+  padding-inline: 14px;
+  font-weight: 480;
+}
+.asktoolbar .submit {
+  margin-left: auto;
+  border-radius: 50%;
+  height: 45px;
+  width: 45px;
+  flex: none;
+  background: #a0cfff;
+  color: #071323;
+  padding: 0;
+}
+.asktoolbar .submit:hover:not(:disabled) {
+  background: #d2e8ff;
+}
+.asktoolbar .submit svg {
+  width: 23px;
+  height: 23px;
+}
+.filetag {
+  font-size: 13px;
+  gap: 8px;
+  padding-left: 8px;
+  min-width: 0;
+}
+.filetag span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.filetag button {
+  color: var(--ice);
+  font-size: 13px;
+  padding-inline: 6px;
+  flex-shrink: 0;
+}
+
+@media (max-width: 680px) {
+  .asktoolbar .attach {
+    padding-inline: 10px;
+    gap: 4px;
+  }
+  .asktoolbar {
+    gap: 2px;
+  }
+}

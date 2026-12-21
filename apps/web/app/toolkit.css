@@ -1,0 +1,566 @@
+/* Workspace for the four local tools. Colour follows the chat shortcuts. */
+.atlas-modal.tool-window {
+  width: 742px;
+  --pad: clamp(18px, 3vw, 30px);
+  --tool: #2360d0;
+  --light: #77baff;
+  --tint: color-mix(in srgb, var(--tool) 8%, var(--paper));
+  --edge: color-mix(in srgb, var(--tool) 19%, var(--paper));
+  background: var(--paper);
+  overflow-x: hidden;
+}
+.tool-window [data-tool] {
+  --tint: color-mix(in srgb, var(--tool) 8%, var(--paper));
+  --edge: color-mix(in srgb, var(--tool) 19%, var(--paper));
+}
+.atlas-modal.tool-window[data-tool="1"],
+.tool-window [data-tool="1"] {
+  --tool: #007b72;
+  --light: #38c5ab;
+}
+.atlas-modal.tool-window[data-tool="2"],
+.tool-window [data-tool="2"] {
+  --tool: #8040bc;
+  --light: #be90f7;
+}
+.atlas-modal.tool-window[data-tool="3"],
+.tool-window [data-tool="3"] {
+  --tool: #ad4c1b;
+  --light: #f7ad63;
+}
+.tool-window .modal-head {
+  padding: 20px var(--pad);
+  margin-inline: calc(-1 * var(--pad));
+  background: linear-gradient(112deg, var(--tint), var(--paper) 85%);
+  isolation: isolate;
+  overflow: hidden;
+  gap: 14px;
+}
+.tool-window .modal-head::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-radial-gradient(
+    ellipse 156px 56px at 74% 143%,
+    transparent 0 8px,
+    var(--edge) 9px,
+    transparent 10px
+  );
+  opacity: 0.7;
+  mask-image: linear-gradient(
+    90deg,
+    transparent 38%,
+    black 72%,
+    transparent 98%
+  );
+}
+.tool-window .modal-head h2 {
+  font: 500 34px/1.1 var(--serif);
+  letter-spacing: -0.042em;
+  margin-top: 4px;
+}
+.tool-window .modal-head h2:focus-visible {
+  outline: none;
+}
+.tool-window .modal-head .modal-icon,
+.tool-window .tool-stamp,
+.tool-window .toolkit .tool-choice .tool-icon {
+  display: grid;
+  place-items: center;
+  position: relative;
+  border-radius: 14px;
+  flex: none;
+  color: white;
+  width: 44px;
+  height: 44px;
+  background: linear-gradient(138deg, var(--light) -14%, var(--tool) 80%);
+  box-shadow:
+    inset 0 1px 2px #fff8,
+    0 5px 11px -5px var(--tool);
+}
+.tool-window .modal-head button {
+  border: 1px solid var(--border);
+  color: var(--ink);
+  background: var(--paper);
+  border-radius: 50%;
+}
+.tool-window .modal-head button:hover {
+  background: var(--tint);
+}
+.tool-window .modal-head .tool-stamp {
+  width: 39px;
+  height: 39px;
+  border-radius: 12px;
+}
+.tool-window .modal-head .tool-stamp svg {
+  width: 20px;
+  height: 20px;
+}
+.tool-window .tool-viewport {
+  overflow: clip;
+  overflow-clip-margin: 6px;
+}
+.tool-window .tool-pages {
+  position: relative;
+  display: flow-root;
+}
+.tool-window [data-page][hidden] {
+  display: none;
+}
+.tool-window .tool-body {
+  display: flow-root;
+}
+.tool-window .toolkit {
+  display: grid;
+  gap: 14px;
+}
+.tool-window .toolkit .tool-search {
+  margin: 20px 0 3px;
+  background: var(--bg);
+  min-height: 50px;
+  border-radius: 16px;
+}
+.tool-window .toolkit .tool-search input[type="search"] {
+  background: transparent;
+}
+.tool-window .toolkit .tool-search:focus-within {
+  background: var(--paper);
+}
+.tool-window .tool-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.tool-window .toolkit .tool-choice {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  justify-items: start;
+  gap: 16px;
+  padding: 19px 20px;
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(143deg, var(--tint), var(--paper) 82%);
+  border: 1px solid var(--edge);
+  border-radius: 18px;
+  overflow: hidden;
+  transition:
+    border-color 0.25s,
+    box-shadow 0.25s,
+    transform 0.34s var(--settle);
+}
+.tool-window .toolkit .tool-choice::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  content: "";
+  background: radial-gradient(
+      circle at center,
+      var(--light) 0.9px,
+      transparent 1.1px
+    )
+    center/10px 10px;
+  mask-image: radial-gradient(ellipse 70% 55% at 83% 0%, #000, transparent);
+  opacity: 0.5;
+}
+.tool-window .toolkit .tool-choice .tool-icon svg {
+  color: white;
+  width: 22px;
+  height: 22px;
+}
+.tool-window .toolkit .tool-choice > span:nth-child(2) {
+  grid-column: 1/-1;
+  grid-row: 2;
+}
+.tool-window .toolkit .tool-choice > svg {
+  grid-column: 2;
+  grid-row: 1;
+  width: 19px;
+  color: var(--muted);
+}
+.tool-window .toolkit .tool-choice strong {
+  font-size: 19px;
+  letter-spacing: -0.035em;
+  font-weight: 580;
+}
+.tool-window .toolkit .tool-choice small {
+  line-height: 1.43;
+  text-wrap: pretty;
+  margin-top: 5px;
+  font-size: 14px;
+}
+.tool-window .toolkit .tool-choice:is(:focus-visible, :hover) {
+  border-color: color-mix(in srgb, var(--tool) 58%, var(--paper));
+  background: linear-gradient(143deg, var(--tint), var(--paper));
+  box-shadow: 0 9px 20px -15px var(--tool);
+}
+.tool-window .toolkit .tool-note {
+  margin: 3px 0 -4px;
+  padding-top: 14px;
+  font-size: 13px;
+}
+.tool-tabs {
+  position: relative;
+  isolation: isolate;
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  background: var(--bg);
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+.tool-tabs i {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  bottom: 4px;
+  width: calc(25% - 2px);
+  background: var(--paper);
+  border-radius: 12px;
+  box-shadow:
+    0 2px 9px #10294e17,
+    inset 0 0 0 1px var(--edge);
+  z-index: -1;
+}
+.tool-window .tool-tabs button {
+  padding: 0 5px;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.tool-window .tool-tabs button[aria-pressed="true"] {
+  color: color-mix(in srgb, var(--ink) 48%, var(--tool));
+  font-weight: 620;
+}
+.tool-window .tool-tabs button:not(:disabled):hover {
+  transform: none;
+  background: var(--edge);
+}
+.tool-tabs svg {
+  width: 17px;
+  height: 17px;
+}
+.tool-window .tool-body :is(form, .stack) {
+  gap: 16px;
+  margin-top: 19px;
+}
+.tool-window .tool-body textarea,
+.tool-window .tool-body input:not([type="file"]) {
+  background: color-mix(in srgb, var(--bg) 55%, var(--paper));
+  border-radius: 14px;
+  box-shadow: none;
+  resize: vertical;
+}
+.tool-window .tool-body :is(textarea, input):not([type="file"]):focus {
+  background: var(--paper);
+  border-color: var(--tool);
+  outline: 3px solid var(--edge);
+}
+.tool-window .tool-body button.primary {
+  background: linear-gradient(
+    115deg,
+    color-mix(in srgb, var(--tool) 80%, var(--light)),
+    var(--tool) 66%
+  );
+  box-shadow:
+    0 6px 16px -9px var(--tool),
+    inset 0 1px #fff3;
+}
+.tool-window .tool-body button.primary:enabled:hover {
+  filter: brightness(1.08);
+}
+.tool-window .tool-body .draft-bar button,
+.tool-window .mask-export button:first-child {
+  color: color-mix(in srgb, var(--ink) 60%, var(--tool));
+  background: var(--tint);
+  border: 1px solid var(--edge);
+  border-radius: 13px;
+}
+.draft-meter {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.draft-meter span {
+  margin-right: 8px;
+}
+.draft-meter i {
+  position: relative;
+  overflow: hidden;
+  height: 5px;
+  background: var(--border);
+  flex: 1;
+  border-radius: 6px;
+}
+.draft-meter i:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--tool);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.draft-meter i[data-filled="true"]:before {
+  transform: scaleX(1);
+}
+.tool-window .draft-preview {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  box-shadow:
+    0 6px 16px -12px #0928543d,
+    inset 4px 0 var(--tool);
+  padding: 25px 32px;
+  max-height: 42dvh;
+  overflow-wrap: anywhere;
+}
+.tool-window .draft-preview mark {
+  color: var(--blue);
+  background: var(--accent);
+}
+.tool-window .draft-preview h3 {
+  font: 500 28px var(--serif);
+  letter-spacing: -0.032em;
+}
+.tool-window .draft-preview strong {
+  font:
+    600 15px "Host Grotesk Variable",
+    sans-serif;
+  color: var(--blue);
+}
+.tool-window .version-pair label {
+  gap: 9px;
+}
+.tool-window .version-pair label:first-child textarea {
+  box-shadow: inset 3px 0 #dc8092;
+}
+.tool-window .version-pair label:last-child textarea {
+  box-shadow: inset 3px 0 #34b596;
+}
+.tool-window .delta {
+  padding: 18px 22px;
+  line-height: 1.7;
+}
+.tool-window .changes .row {
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.tool-window .changes button {
+  color: var(--blue);
+  margin-top: 8px;
+}
+.tool-window .tool-body .study {
+  display: grid;
+  perspective: 950px;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  overflow: visible;
+  max-height: none;
+  background: none;
+  text-align: center;
+}
+.tool-window .study-face {
+  grid-area: 1/1;
+  display: grid;
+  justify-items: center;
+  align-content: safe center;
+  gap: 20px;
+  min-height: 215px;
+  max-height: 39dvh;
+  overflow: auto;
+  padding: 25px;
+  backface-visibility: hidden;
+  border-radius: 20px;
+  color: #fff;
+  background:
+    radial-gradient(ellipse at top right, #5af1db50, transparent 56%),
+    linear-gradient(135deg, #122953, #086361);
+  box-shadow:
+    inset 0 1px #ffffff35,
+    0 14px 20px -19px #005248a6;
+}
+.tool-window .study-back {
+  background:
+    radial-gradient(ellipse at bottom left, #1dcdb650, transparent 70%),
+    linear-gradient(138deg, #073852, #09635e);
+}
+.tool-window .study-face[aria-hidden="true"] {
+  transform: rotateY(-180deg);
+  pointer-events: none;
+}
+.tool-window .study-face h3 {
+  font: 460 clamp(24px, 3vw, 34px)/1.12 var(--serif);
+  letter-spacing: -0.024em;
+  margin: 0;
+  max-width: 32ch;
+  white-space: pre-wrap;
+}
+.tool-window .study-face small {
+  color: #c4fcf4;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 12px;
+  font-weight: 560;
+}
+.tool-window progress {
+  accent-color: var(--tool);
+  width: 100%;
+  height: 8px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.tool-window progress {
+  appearance: none;
+  background: var(--border);
+}
+.tool-window progress::-webkit-progress-bar {
+  background: var(--border);
+}
+.tool-window progress::-webkit-progress-value {
+  background: var(--tool);
+  border-radius: 6px;
+}
+.tool-window progress::-moz-progress-bar {
+  background: var(--tool);
+  border-radius: 6px;
+}
+.tool-window .stack > progress {
+  margin-block: -6px 3px;
+}
+.tool-window .tool-body label.document-picker {
+  border-color: color-mix(in srgb, var(--tool) 55%, var(--border));
+  background: var(--tint);
+}
+.tool-window .document-picker svg,
+.tool-window .summary b {
+  color: color-mix(in srgb, var(--ink) 60%, var(--tool));
+}
+.tool-window .mask {
+  gap: 15px;
+}
+.tool-window .mask textarea[readonly] {
+  background: var(--tint);
+}
+.tool-window .summary span {
+  border: 1px solid var(--border);
+  background: var(--bg);
+  border-radius: 9px;
+  padding: 4px 9px;
+}
+.tool-window :is(button, input, textarea):focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tool-window .tool-tabs i,
+  .draft-meter i::before {
+    transition: transform 0.42s var(--settle);
+  }
+  .tool-window .tool-choice .tool-icon {
+    transition: transform 0.45s var(--settle);
+  }
+  .tool-window .tool-choice:is(:hover, :focus-visible) .tool-icon {
+    transform: rotate(-7deg) scale(1.06);
+  }
+}
+@media (max-width: 600px) {
+  .tool-window .modal-head {
+    padding-block: 14px;
+    gap: 10px;
+  }
+  .tool-window .modal-head h2 {
+    font-size: clamp(23px, 6.1vw, 29px);
+  }
+  .tool-window .modal-head .tool-stamp {
+    display: none;
+  }
+  .tool-window .tool-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .tool-window .toolkit .tool-choice {
+    display: flex;
+    gap: 12px;
+    padding: 14px 13px;
+    border-radius: 16px;
+  }
+  .tool-window .toolkit .tool-choice strong {
+    font-size: 16px;
+  }
+  .tool-window .toolkit .tool-choice small {
+    font-size: 13px;
+    margin-top: 3px;
+  }
+  .tool-window .toolkit .tool-choice .tool-icon {
+    width: 39px;
+    height: 41px;
+    border-radius: 12px;
+  }
+  .tool-window .toolkit .tool-choice > svg {
+    width: 15px;
+    flex: none;
+  }
+  .tool-window .toolkit .tool-note {
+    padding-top: 12px;
+    margin-top: 0;
+    align-items: flex-start;
+  }
+  .tool-window .tool-tabs button {
+    flex-direction: column;
+    gap: 4px;
+    font-size: 12px;
+    line-height: 1.2;
+    min-height: 52px;
+    padding: 0;
+  }
+  .tool-window .tool-tabs {
+    margin-top: 14px;
+  }
+  .tool-window .draft-fields textarea {
+    height: 100px;
+  }
+  .tool-window .draft-preview {
+    padding: 18px;
+  }
+  .tool-window .tool-body :is(.stack, form) {
+    gap: 14px;
+    margin-top: 15px;
+  }
+  .tool-window .tool-body .draft-bar {
+    gap: 8px;
+    align-items: center;
+  }
+  .tool-window .tool-body .draft-bar small {
+    flex: 1 1 170px;
+    font-size: 13px;
+  }
+  .tool-window .tool-body .draft-bar button {
+    font-size: 13px;
+    padding: 0 10px;
+  }
+  .tool-window .changes .row > * {
+    font-size: 13px;
+  }
+  .tool-window .tool-body button.primary {
+    font-size: 15px;
+  }
+}
+@media (max-width: 360px) {
+  .tool-window .tool-tabs button {
+    font-size: 11px;
+  }
+  .tool-window .toolkit .tool-choice {
+    padding: 11px 10px;
+  }
+  .tool-window .toolkit .tool-choice > svg {
+    display: none;
+  }
+  .tool-window .modal-head button {
+    width: 38px;
+  }
+}

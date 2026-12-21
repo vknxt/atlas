@@ -1,0 +1,36 @@
+{
+  "name": "atlas",
+  "private": true,
+  "packageManager": "npm@12.2.3",
+  "engines": {
+    "node": "^24.11.0 || ^26.0.0"
+  },
+  "workspaces": [
+    "apps/web"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w web",
+    "db:migrate": "npm run db:migrate -w web",
+    "start:https": "npm run start:https -w web",
+    "build": "npm run build -w web",
+    "start": "npm run start -w web",
+    "test": "node --test tests/*.test.mjs",
+    "lint": "eslint apps/web/app apps/web/components apps/web/lib apps/web/proxy.ts apps/web/next.config.mjs",
+    "test:https": "node tests/https.mjs",
+    "test:security": "node tests/security-browser.mjs",
+    "test:mobile": "node tests/mobile.mjs",
+    "test:discovery": "node tests/discovery.mjs",
+    "e2e": "node tests/browser.mjs && node tests/stream.mjs",
+    "postinstall": "node worker.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.2",
+    "playwright": "^1.66.0",
+    "prettier": "^3.10.3",
+    "typescript": "^6.0.3"
+  }
+}

@@ -1,0 +1,112 @@
+.atlas-modal .security-panel {
+  display: grid;
+  gap: 6px;
+}
+.security-panel
+  :is(form, .security-backup, .security-qr, .security-summary div) {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+.security-panel .security-summary div {
+  gap: 2px;
+}
+.security-panel .security-summary {
+  display: flex;
+  gap: 12px;
+  background: var(--accent);
+  padding: 16px;
+  border-radius: 16px;
+  align-items: center;
+  overflow-wrap: anywhere;
+  margin-bottom: 10px;
+}
+.security-panel .security-summary svg {
+  width: 27px;
+  height: 27px;
+  color: var(--blue);
+  flex: none;
+}
+.security-panel h3 {
+  margin: 0;
+  font-size: 21px;
+  letter-spacing: -0.04em;
+}
+.security-panel .security-back {
+  justify-self: start;
+  padding: 0;
+  color: var(--blue);
+  min-height: 36px;
+}
+.atlas-modal .security-panel p {
+  margin: 0 0 8px;
+  font-size: 15px;
+}
+.atlas-modal .security-panel label {
+  display: grid;
+  gap: 7px;
+}
+.atlas-modal .security-panel input {
+  width: 100%;
+  min-width: 0;
+  font-size: 16px;
+}
+.atlas-modal .security-option {
+  border-radius: 12px;
+  justify-content: flex-start;
+  min-height: 49px;
+  padding: 10px;
+  gap: 12px;
+  text-align: left;
+  line-height: 1.3;
+}
+.atlas-modal .security-option svg:last-child {
+  margin-left: auto;
+  width: 16px;
+}
+.atlas-modal .security-option:not(:disabled):hover {
+  background: var(--bg);
+}
+.security-panel a {
+  font-size: 14px;
+  color: var(--blue);
+  margin: 10px;
+}
+.security-panel :is([data-danger="true"], p[role="alert"]) {
+  color: #af2134;
+}
+.atlas-modal .security-panel button.primary[data-danger="true"] {
+  color: white;
+  background: #ac2533;
+}
+.security-panel .security-qr {
+  text-align: center;
+  gap: 8px;
+}
+.security-qr img {
+  margin: auto;
+  width: min(200px, 100%);
+  height: auto;
+  image-rendering: pixelated;
+}
+.security-backup div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 188px), 1fr));
+  gap: 5px;
+}
+.security-panel code {
+  font: 13px/1.45 monospace;
+  background: var(--bg);
+  padding: 8px 4px;
+  text-align: center;
+  overflow-wrap: anywhere;
+  user-select: all;
+  border-radius: 8px;
+}
+.security-panel .security-backup code {
+  user-select: text;
+}
+.security-panel button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}

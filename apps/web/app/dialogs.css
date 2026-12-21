@@ -1,0 +1,698 @@
+/* Formulários e ferramentas do Atlas */
+body:has(.atlas-modal[open]) {
+  overflow: hidden;
+}
+.atlas-modal {
+  --ink: #102849;
+  --muted: #506582;
+  --blue: #164ec7;
+  --border: #d5e1ef;
+  --bg: #f4f8ff;
+  --accent: #eaf2ff;
+  --pad: clamp(22px, 3vw, 32px);
+  font:
+    400 16px/1.5 "Host Grotesk Variable",
+    sans-serif;
+  color: var(--ink);
+  border: 1px solid var(--border);
+  border-radius: 26px;
+  padding: 0 var(--pad) var(--pad);
+  max-width: calc(100vw - 28px);
+  max-height: calc(100dvh - 44px);
+  width: 524px;
+  box-shadow:
+    0 34px 100px -24px #031a4670,
+    0 4px 26px #0b265616;
+  overscroll-behavior: contain;
+}
+.atlas-modal[open] {
+  animation: panel-arrive 0.22s cubic-bezier(0.15, 0.76, 0.32, 1);
+}
+@keyframes panel-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.atlas-modal::backdrop {
+  background: #06193c66;
+  backdrop-filter: blur(8px);
+}
+.atlas-modal h2 {
+  font-size: 26px;
+  font-weight: 580;
+  line-height: 1.12;
+  letter-spacing: -0.04em;
+}
+.atlas-modal h2:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 4px;
+}
+.atlas-modal label:not(.check, .search) {
+  font-size: 15px;
+  font-weight: 550;
+  line-height: 1.35;
+}
+.atlas-modal small {
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+.atlas-modal p {
+  font-size: 16px;
+  color: var(--muted);
+}
+.atlas-modal :is(textarea, input:not([type="checkbox"]), select) {
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 12px 14px;
+  box-shadow: 0 2px 5px #0a306006;
+  line-height: 1.5;
+}
+.atlas-modal :is(textarea, input)::placeholder {
+  color: var(--muted);
+  opacity: 0.87;
+}
+.atlas-modal :is(textarea, input:not([type="checkbox"]), select):focus,
+.atlas-modal .with-icon:focus-within {
+  border-color: var(--blue);
+  outline: 3px solid #518bff29;
+  outline-offset: 0;
+}
+.atlas-modal button {
+  font-size: 15px;
+}
+.atlas-modal button.primary {
+  min-height: 50px;
+  border-radius: 14px;
+  background: linear-gradient(115deg, #2160ea, #1445ba);
+  color: white;
+  font-size: 16px;
+  font-weight: 570;
+  box-shadow: 0 4px 12px #154ac420;
+  transition:
+    transform 0.18s,
+    box-shadow 0.18s;
+}
+.atlas-modal button.primary:hover:not(:disabled) {
+  box-shadow: 0 6px 18px #154ac442;
+  background: #184ac3;
+}
+.atlas-modal .with-icon {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  background: var(--paper);
+  border-radius: 13px;
+  padding: 0 4px 0 15px;
+  min-height: 52px;
+  border: 1px solid var(--border);
+  color: var(--muted);
+}
+.atlas-modal .with-icon > svg,
+.atlas-modal [role="alert"] svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+.atlas-modal .with-icon input:not([type="checkbox"]) {
+  padding: 0;
+  outline: 0;
+  box-shadow: none;
+  border: 0;
+  border-radius: 0;
+  color: var(--ink);
+}
+.atlas-modal .with-icon button,
+.modal-head button,
+.access .dismiss {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  flex: none;
+  color: var(--muted);
+  border-radius: 50%;
+}
+.atlas-modal .with-icon:has([aria-invalid="true"]) {
+  border-color: #d65555;
+}
+.atlas-modal [role="alert"] {
+  color: var(--error, #b42837);
+}
+.atlas-modal p[role="alert"] {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  background: #f9536710;
+  border-radius: 12px;
+  font-size: 15px;
+  margin: 8px 0;
+}
+.atlas-modal.access {
+  width: 858px;
+  padding: 0;
+}
+.access-layout {
+  display: grid;
+  grid-template-columns: 41% minmax(0, 1fr);
+  min-height: 548px;
+}
+.access-art {
+  padding: 38px 32px;
+  background:
+    var(--atlas-serra) 54% 100% / auto 100% no-repeat,
+    linear-gradient(#e8f3ff, #f3f8ff 42%, #cedfff);
+}
+.access-art .logo {
+  font-size: 30px;
+  letter-spacing: -0.065em;
+  font-weight: 640;
+  gap: 6px;
+  color: #0f284b;
+}
+.access-art .logo svg {
+  color: #174bcb;
+}
+.access-line {
+  margin-top: 64px;
+  font-size: 45px;
+  letter-spacing: -0.064em;
+  line-height: 1.04;
+  font-weight: 520;
+  color: #112a4b;
+}
+.access-line em {
+  display: block;
+  letter-spacing: -0.055em;
+  color: #144dc8;
+  font:
+    italic 1.11em/1.05 Georgia,
+    serif;
+}
+.access .dismiss {
+  position: absolute;
+  right: 14px;
+  top: 14px;
+}
+.access-main {
+  align-self: center;
+  padding: 60px 46px 32px;
+}
+.access-main h2 {
+  font-size: 36px;
+  letter-spacing: -0.055em;
+}
+.access-main > p {
+  margin-top: 10px;
+  max-width: 36ch;
+}
+.access-main form {
+  gap: 18px;
+  margin-top: 26px;
+}
+.access-field {
+  display: grid;
+  gap: 8px;
+}
+.access-field small {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.access-field small.valid {
+  color: var(--ok, #12714e);
+}
+.access-field small svg {
+  width: 16px;
+  height: 16px;
+}
+.access-main form .primary {
+  margin-top: 4px;
+}
+.access-main .access-note {
+  font-size: 13px;
+  text-align: center;
+  max-width: 42ch;
+  margin: -5px auto 0;
+}
+.access-switch {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin-top: 22px;
+  padding-top: 13px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 15px;
+}
+.access-switch button {
+  padding: 0 4px;
+  color: var(--blue);
+  font-weight: 600;
+}
+.access-switch button:hover:not(:disabled) {
+  background: none;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.modal-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--paper);
+  border-bottom: 1px solid var(--border);
+  padding: 22px 0 18px;
+}
+.modal-head h2 {
+  flex: 1;
+}
+
+.modal-head .modal-icon,
+.modal-head button:first-child,
+.toolkit button .tool-icon {
+  display: grid;
+  place-items: center;
+  background: var(--accent);
+  color: var(--blue);
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  flex: none;
+}
+.modal-head svg,
+.toolkit .tool-icon svg {
+  width: 21px;
+  height: 21px;
+  stroke-width: 1.75;
+}
+.atlas-modal .toolkit {
+  gap: 4px;
+}
+.atlas-modal .toolkit .tool-search {
+  margin: 20px 0 8px;
+  background: var(--bg);
+}
+.tool-search input::-webkit-search-cancel-button {
+  display: none;
+}
+.atlas-modal .toolkit .tool-choice {
+  border: 1px solid transparent;
+  padding: 14px 12px;
+  gap: 16px;
+  border-radius: 16px;
+  line-height: 1.34;
+}
+.atlas-modal .toolkit .tool-choice:hover,
+.atlas-modal .toolkit .tool-choice:focus-visible {
+  border-color: var(--border);
+  background: var(--bg);
+}
+.atlas-modal .toolkit strong {
+  font-size: 17px;
+  letter-spacing: -0.016em;
+}
+.atlas-modal .toolkit small {
+  margin-top: 4px;
+}
+.toolkit .tool-choice > svg {
+  color: var(--muted);
+  width: 17px;
+}
+.toolkit .tool-note {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 18px 4px 0;
+  border-top: 1px solid var(--border);
+  font-size: 13px;
+}
+.tool-note svg {
+  width: 17px;
+  height: 17px;
+  flex: none;
+}
+.atlas-modal .toolkit .with-icon button {
+  border: 0;
+  padding: 0;
+  justify-content: center;
+}
+.desk .rail-actions kbd {
+  margin-left: auto;
+  color: var(--dim);
+  font:
+    400 12px "Host Grotesk Variable",
+    sans-serif;
+  padding: 2px 6px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+.tool-body form,
+.tool-body .stack {
+  gap: 18px;
+}
+.draft-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.draft-bar button,
+.mask-export button:first-child {
+  flex: none;
+  padding-inline: 12px;
+  color: var(--blue);
+  background: var(--accent);
+}
+.draft-fields,
+.version-pair,
+.mask-export {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.draft-fields label:nth-child(-n + 2),
+.mask-export small {
+  grid-column: 1/-1;
+}
+.draft-preview,
+.atlas-modal .study,
+.atlas-modal .delta {
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--bg);
+  padding: 24px;
+  max-height: 42dvh;
+  overflow: auto;
+  white-space: pre-wrap;
+}
+.draft-preview {
+  font:
+    17px/1.55 Georgia,
+    serif;
+}
+.draft-preview h3 {
+  margin: 0 0 16px;
+  line-height: 1.2;
+}
+.atlas-modal .study {
+  display: grid;
+  align-content: center;
+  min-height: 190px;
+  text-align: center;
+  background: linear-gradient(var(--bg), var(--accent));
+}
+.atlas-modal .study h3 {
+  font:
+    normal 25px/1.3 Georgia,
+    serif;
+  letter-spacing: -0.025em;
+}
+.atlas-modal .study p {
+  border-top: 1px solid var(--border);
+  padding-top: 16px;
+}
+.atlas-modal progress {
+  accent-color: var(--blue);
+  width: 100%;
+  height: 9px;
+}
+.atlas-modal .stack > .row button {
+  flex: 1;
+}
+.atlas-modal .changes .row {
+  justify-content: start;
+  margin-bottom: 12px;
+  font-size: 14px;
+}
+.atlas-modal .changes .row > * {
+  text-decoration: none;
+  padding: 4px 10px;
+  border-radius: 8px;
+}
+.atlas-modal .changes button {
+  margin-left: auto;
+}
+.atlas-modal label.document-picker {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  cursor: pointer;
+  border: 1px dashed var(--blue);
+  padding: 14px;
+  background: var(--bg);
+  border-radius: 14px;
+}
+.atlas-modal .document-picker:focus-within {
+  outline: 3px solid #518bff42;
+  outline-offset: 2px;
+}
+.atlas-modal .document-picker:hover {
+  background: var(--accent);
+}
+.document-picker:has(:disabled) {
+  opacity: 0.65;
+}
+.atlas-modal .document-picker input[type="file"] {
+  opacity: 0;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+.document-picker svg {
+  color: var(--blue);
+  width: 22px;
+  flex: none;
+}
+.document-picker svg:last-child {
+  margin-left: auto;
+  width: 16px;
+}
+.document-picker span {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.document-picker strong {
+  font-weight: 550;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.draft-preview strong {
+  display: block;
+  margin: 16px 0 6px;
+}
+.atlas-modal .summary {
+  font-size: 14px;
+}
+.atlas-modal .summary b {
+  color: var(--blue);
+}
+.atlas-modal .mask > small {
+  padding: 14px;
+  background: var(--bg);
+  border-radius: 13px;
+}
+.atlas-modal .check {
+  line-height: 1.4;
+  cursor: pointer;
+}
+.atlas-modal input[type="checkbox"] {
+  flex: none;
+  accent-color: var(--blue);
+}
+
+[data-atlas-night] .atlas-modal.access,
+body:has(.desk.midnight):not(:has([hidden] .desk)) .atlas-modal,
+body:has(.app.dark) .atlas-modal {
+  color-scheme: dark;
+  --error: #ffacb3;
+  --ok: #67daad;
+  --paper: #122239;
+  --ink: #edf4ff;
+  --muted: #b6c7e1;
+  --bg: #182d48;
+  --accent: #213e65;
+  --blue: #9bc4ff;
+  --border: #324966;
+}
+.atlas-modal {
+  background: var(--paper);
+}
+@media (max-width: 880px) {
+  .access-main {
+    padding-inline: 30px;
+  }
+  .access-layout {
+    grid-template-columns: 40% minmax(0, 1fr);
+  }
+  .access-line {
+    font-size: clamp(32px, 4.8vw, 40px);
+  }
+  .access-art {
+    padding-inline: 24px;
+  }
+}
+@media (max-width: 700px) {
+  .atlas-modal.access {
+    width: 460px;
+  }
+  .access-layout {
+    display: block;
+    min-height: 0;
+  }
+  .access-art {
+    padding: 19px 24px 38px;
+    background-size:
+      100% auto,
+      cover;
+    background-position:
+      50% 33%,
+      center;
+  }
+  .access-art .logo {
+    font-size: 26px;
+  }
+  .access-art .logo svg {
+    width: 29px;
+    height: 29px;
+  }
+  .access-line {
+    display: none;
+  }
+  .access .dismiss {
+    background: #ffffffc9;
+    color: #173359;
+    top: 12px;
+    right: 12px;
+  }
+  .access-main {
+    padding: 24px;
+  }
+  .access-main h2 {
+    font-size: 30px;
+  }
+  .access-main > p {
+    font-size: 15px;
+    margin-top: 7px;
+  }
+  .access-main form {
+    gap: 15px;
+    margin-top: 20px;
+  }
+  .access-switch {
+    margin-top: 16px;
+    padding-top: 10px;
+  }
+  .version-pair,
+  .draft-fields,
+  .mask-export {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .version-pair textarea {
+    height: 116px;
+  }
+}
+@media (max-width: 510px) {
+  .atlas-modal {
+    --pad: 18px;
+    max-width: calc(100vw - 20px);
+    max-height: calc(100dvh - 28px);
+    border-radius: 21px;
+  }
+  .modal-head {
+    gap: 10px;
+    padding: 14px 0;
+  }
+  .modal-head h2 {
+    font-size: 21px;
+  }
+  .atlas-modal .toolkit .tool-choice {
+    padding: 12px 0;
+    gap: 12px;
+  }
+  .atlas-modal .toolkit .tool-choice .tool-icon {
+    width: 40px;
+    height: 40px;
+  }
+  .atlas-modal .toolkit .tool-search {
+    margin-top: 14px;
+  }
+  .atlas-modal .toolkit strong {
+    font-size: 16px;
+  }
+  .atlas-modal .draft-bar {
+    align-items: start;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .atlas-modal .draft-bar button {
+    margin-left: auto;
+  }
+  .atlas-modal .study {
+    padding: 18px;
+  }
+  .atlas-modal .stack > .row {
+    gap: 6px;
+  }
+  .atlas-modal .stack > .row button {
+    padding-inline: 8px;
+  }
+  .atlas-modal .changes .row {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 360px) {
+  .access-main {
+    padding: 20px 16px;
+  }
+  .access-switch,
+  .access-switch button {
+    font-size: 14px;
+  }
+  .modal-head h2 {
+    font-size: 19px;
+  }
+  .atlas-modal .toolkit .tool-choice > svg {
+    display: none;
+  }
+}
+@media (max-height: 600px) {
+  .atlas-modal {
+    max-height: calc(100dvh - 18px);
+  }
+  .modal-head {
+    position: static;
+    padding: 12px 0;
+  }
+  .access-art {
+    padding-block: 12px;
+  }
+  .access-main {
+    padding-block: 24px;
+  }
+  .access-main form {
+    gap: 12px;
+    margin-top: 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .atlas-modal[open] {
+    animation: none;
+  }
+  .atlas-modal button {
+    transition: none;
+  }
+}

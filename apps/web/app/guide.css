@@ -1,0 +1,385 @@
+.landing .resources .help-strip {
+  margin-top: clamp(38px, 5vw, 68px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  background:
+    linear-gradient(107deg, #e4f0ff 15%, #edf5ff88 58%, #e3efff38),
+    var(--atlas-serra) center 65% / cover;
+  border: 1px solid #ccddf4;
+  border-radius: 24px;
+  padding: clamp(24px, 3.6vw, 54px);
+}
+.landing .resources .help-strip h2 {
+  font: 480 clamp(34px, 3.5vw, 54px)/1.12 var(--serif);
+  letter-spacing: -0.045em;
+  max-width: none;
+  margin: 0;
+}
+.help-links {
+  display: flex;
+  gap: 0 20px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+.landing .help-links a {
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 16px;
+  font-weight: 520;
+}
+.landing .help-links a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.landing .help-strip form {
+  display: grid;
+  gap: 8px;
+  width: min(100%, 350px);
+  margin: 0;
+}
+.landing .help-strip label {
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 560;
+}
+.help-strip form div {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  background: #fff;
+  border: 1px solid #cddcf4;
+  border-radius: 30px;
+  padding: 5px 5px 5px 15px;
+  box-shadow: 0 7px 18px #15387813;
+}
+.landing .help-strip select {
+  display: block;
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  padding: 0 3px;
+  min-height: 44px;
+  cursor: pointer;
+  background-color: #fff;
+  font-size: 16px;
+  color: var(--ink);
+}
+.landing .help-strip button {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  background: var(--blue);
+  color: white;
+  border-radius: 50%;
+  padding: 0;
+}
+.landing .help-strip button:hover {
+  background: #133b9c;
+}
+.landing .help-strip :focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+@media (max-width: 960px) {
+  .landing .resources .help-strip {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 13px;
+    background:
+      linear-gradient(#e4f0ff 30%, #f5faff77 87%, #ebf4ff33),
+      var(--atlas-serra) center bottom/cover;
+  }
+  .landing .help-strip form {
+    width: 100%;
+    min-width: 0;
+  }
+  .landing .help-strip form div {
+    min-width: 0;
+  }
+}
+@media (max-width: 550px) {
+  .landing .resources .help-strip {
+    padding: 24px 16px 36px;
+    border-radius: 20px;
+  }
+  .landing .resources .help-strip h2 {
+    font-size: clamp(34px, 9.6vw, 42px);
+    text-wrap: balance;
+  }
+  .landing .help-links {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 10px;
+  }
+  .landing .help-links a {
+    font-size: 15px;
+    border-bottom: 1px solid #c6d8ef;
+  }
+}
+.landing.inside-page:has(.atlas-guide)::before {
+  background: #e2efff;
+}
+.landing .atlas-guide {
+  padding: clamp(42px, 4.6vw, 80px) 0 clamp(84px, 10vw, 152px);
+  background:
+    linear-gradient(#e2efff 1%, #f3f8ff 39%, #f8fbff77 70%, transparent),
+    var(--atlas-serra) center bottom/100% auto no-repeat,
+    #f9fcff;
+}
+.landing .guide-flow {
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  gap: clamp(40px, 6vw, 96px);
+  align-items: start;
+}
+.landing .guide-intro {
+  padding-top: clamp(18px, 4vw, 70px);
+}
+.landing .atlas-guide .guide-intro h1 {
+  font: 480 clamp(54px, 5.15vw, 83px)/1 var(--serif);
+  letter-spacing: -0.057em;
+  text-wrap: balance;
+}
+.landing .guide-intro h1 em {
+  display: block;
+  color: var(--blue);
+}
+.landing .atlas-guide .guide-intro p {
+  font-size: clamp(17px, 1.35vw, 21px);
+  line-height: 1.55;
+  max-width: 44ch;
+  color: var(--muted);
+}
+.guide-intro nav {
+  position: static;
+  transform: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+}
+.landing .guide-intro nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 16px;
+  font-weight: 540;
+  color: var(--ink);
+  border-bottom: 2px solid transparent;
+}
+.landing .guide-intro nav a:is(:hover, [aria-current]) {
+  color: var(--blue);
+  border-color: currentColor;
+}
+.guide-paper {
+  background: #fff;
+  border: 1px solid var(--line);
+  box-shadow:
+    0 24px 68px -32px #12397459,
+    0 4px 9px #10397909;
+  border-radius: 26px;
+  padding: 4px clamp(24px, 2.6vw, 42px) 12px;
+}
+.guide-paper article {
+  border-top: none;
+  display: flex;
+  gap: 20px;
+  padding: 26px 0 13px;
+  border-bottom: 1px solid var(--line);
+  scroll-margin-top: 28px;
+}
+.landing .guide-paper article > svg,
+.landing .resources .moretools button > svg:first-child {
+  display: block;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  padding: 11px;
+  color: var(--blue);
+  background: #e9f1ff;
+  border-radius: 14px;
+  stroke-width: 1.65;
+}
+.landing .guide-paper article h2 {
+  font: 550 clamp(20px, 1.6vw, 24px)/1.2 var(--font-text);
+  letter-spacing: -0.035em;
+  margin: 4px 0 9px;
+}
+.landing .guide-paper article p {
+  font-size: 16px;
+  color: var(--muted);
+  line-height: 1.55;
+  margin: 0;
+}
+.landing .guide-paper a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-size: 15px;
+  font-weight: 570;
+  width: fit-content;
+  color: var(--blue);
+  margin-top: 5px;
+}
+.landing .guide-paper a svg {
+  width: 17px;
+  height: 17px;
+  flex: none;
+}
+.landing .guide-paper a.guide-help {
+  width: 100%;
+  color: var(--ink);
+  gap: 11px;
+  margin-top: 12px;
+}
+.landing .guide-help svg:last-child {
+  margin-left: auto;
+}
+.landing .atlas-guide a:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 4px;
+}
+.landing .resources .moretools {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  margin-top: clamp(36px, 4vw, 60px);
+  border-top: 1px solid var(--line);
+  padding-top: 24px;
+}
+.landing .resources .moretools strong {
+  grid-column: 1/-1;
+  font: 480 clamp(31px, 3vw, 42px)/1.2 var(--serif);
+  margin: 0 0 12px;
+  color: var(--ink);
+}
+.landing .resources .moretools button {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: left;
+  gap: 14px;
+  border: 0;
+  background: none;
+  padding: 14px 20px 14px 0;
+  color: var(--ink);
+  line-height: 1.25;
+  font-weight: 540;
+  font-size: 17px;
+  min-height: 66px;
+  border-radius: 0;
+}
+.landing .resources .moretools button span {
+  display: grid;
+  gap: 4px;
+}
+.landing .resources .moretools button small {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.4;
+  font-weight: 420;
+}
+.landing .resources .moretools button svg:last-child {
+  margin-left: auto;
+  width: 18px;
+  height: 18px;
+  color: var(--blue);
+  flex: none;
+}
+.landing .resources .moretools button:hover {
+  color: var(--blue);
+  text-decoration: none;
+}
+.landing .resources .moretools button:hover svg:first-child {
+  background: var(--blue);
+  color: white;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .landing .guide-paper a svg:last-child,
+  .landing .resources .moretools button svg {
+    transition:
+      transform 0.3s ease,
+      background-color 0.3s,
+      color 0.3s;
+  }
+  .landing
+    :is(.guide-paper a, .resources .moretools button):hover
+    svg:last-child {
+    transform: translateX(4px);
+  }
+}
+@media (max-width: 1000px) {
+  .landing .guide-flow {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    max-width: 720px;
+  }
+  .landing .atlas-guide {
+    padding: 46px 0 88px;
+  }
+  .landing .guide-intro {
+    padding: 0;
+  }
+  .landing .atlas-guide .guide-intro p {
+    max-width: 56ch;
+    margin: 16px 0;
+  }
+  .landing .resources .moretools {
+    grid-template-columns: 1fr;
+  }
+  .landing .resources .moretools button {
+    border-top: 1px solid var(--line);
+    padding-right: 0;
+  }
+}
+@media (max-width: 600px) {
+  .landing .atlas-guide {
+    padding: 34px 0 60px;
+  }
+  .landing .atlas-guide .guide-intro h1 {
+    font-size: clamp(41px, 11.8vw, 58px);
+  }
+  .landing .guide-intro nav {
+    justify-content: space-between;
+    gap: 0 6px;
+  }
+  .landing .guide-intro nav a {
+    font-size: clamp(13px, 3.8vw, 16px);
+  }
+  .landing .guide-flow {
+    gap: 22px;
+  }
+  .landing .guide-paper {
+    padding-inline: 19px;
+    border-radius: 21px;
+  }
+  .landing .guide-paper article {
+    display: block;
+    padding-top: 20px;
+  }
+  .landing .guide-paper article > svg {
+    float: left;
+    width: 32px;
+    height: 32px;
+    padding: 6px;
+    margin: -4px 10px 8px 0;
+    border-radius: 10px;
+  }
+  .landing .guide-paper article p {
+    clear: both;
+    font-size: 16px;
+  }
+  .landing .guide-paper article h2 {
+    font-size: 20px;
+  }
+  .landing .resources .moretools button {
+    gap: 10px;
+    font-size: 16px;
+  }
+}

@@ -1,0 +1,691 @@
+/* Phone layouts share the Atlas landscape and type scale. */
+.landing .demolinks .phone-chat,
+.landing .profile-short {
+  display: none;
+}
+
+@media (max-width: 960px) {
+  .landing .atlas-foot-brand > a:first-child {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    justify-self: start;
+  }
+  html:has(.landing #navigation.expanded) {
+    overflow: hidden;
+  }
+  .landing .topbar .topactions {
+    gap: 10px;
+  }
+  .landing .topbar .topactions button.compact {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border-radius: 50%;
+    border: 1px solid #fff;
+    background: #ffffffa8;
+    box-shadow: 0 2px 10px #16418c0b;
+  }
+  .landing .topbar .compact svg {
+    width: 20px;
+    height: 20px;
+  }
+  .landing .topbar .compact[aria-expanded="true"] {
+    color: var(--blue);
+    background: white;
+  }
+  .landing .menu-shade {
+    background: linear-gradient(#edf5ff 0%, #e4effff0 38%, #132f6152);
+    backdrop-filter: blur(12px);
+    z-index: 5;
+  }
+  .landing .topbar:has(.expanded) {
+    z-index: 6;
+  }
+  .landing .topbar #navigation.expanded {
+    pointer-events: none;
+    inset: calc(100% + 28px) 0 auto;
+    gap: 14px;
+    width: min(100%, 512px);
+  }
+  .landing .topbar #navigation.expanded > * {
+    pointer-events: auto;
+  }
+  .landing .phone-links {
+    width: min(100%, calc(100vw - 48px));
+    display: grid;
+    background: #fffffff5;
+    border: 1px solid #fff;
+    box-shadow: 0 20px 52px -18px #1636623d;
+    padding: 4px 16px 12px;
+    border-radius: 22px;
+    overflow-y: auto;
+    max-height: max(76px, calc(100dvh - 208px - env(safe-area-inset-bottom)));
+    overscroll-behavior: contain;
+  }
+  .landing .phone-links button {
+    color: var(--ink);
+    border-radius: 0;
+    min-height: 56px;
+    gap: 14px;
+    justify-content: flex-start;
+    font-size: 16px;
+    padding: 0 4px;
+    border-bottom: 1px solid var(--line);
+  }
+  .landing .phone-links button:last-child {
+    border-bottom: 0;
+  }
+  .landing .phone-links button svg {
+    width: 20px;
+    height: 20px;
+    color: var(--blue);
+  }
+  .landing .phone-links button svg:last-child {
+    margin-left: auto;
+    color: #6480a3;
+    width: 17px;
+  }
+  .landing .phone-links .phone-login {
+    margin-top: 10px;
+    border-radius: 14px;
+    padding: 0 14px;
+    color: var(--blue);
+    background: #ebf2ff;
+    min-height: 48px;
+  }
+  .landing .phone-links button:active {
+    background: #e7f0ff;
+  }
+  .landing #navigation .mn-label {
+    opacity: 1;
+    translate: -50% 0;
+    bottom: 12%;
+  }
+  .landing #navigation .mn-slots {
+    padding-inline: 4%;
+  }
+  .landing #navigation .mn-tab {
+    --mn-icon-y: 34%;
+  }
+  .landing #navigation .mn-tab .mn-label:has(.mn-phone) span {
+    display: none;
+  }
+  .landing #navigation .mn-tab .mn-label:has(.mn-phone) .mn-phone {
+    display: inline;
+  }
+  .landing #navigation .mn-tab .mn-label {
+    font-size: clamp(11px, 3.1vw, 13px);
+    letter-spacing: -0.015em;
+  }
+}
+@media (max-width: 600px) {
+  .landing {
+    --phone-edge: clamp(16px, 5vw, 24px);
+  }
+  .landing .wrap,
+  .landing .wrap.topbar {
+    width: calc(100% - var(--phone-edge) * 2);
+    margin-inline: auto;
+  }
+  .landing .wrap.topbar {
+    height: 76px;
+    padding-top: 4px;
+    border-bottom: 0;
+  }
+  .landing .topbar .logo {
+    font-size: 27px;
+    gap: 5px;
+  }
+  .landing .topbar .cta {
+    font-size: 14px;
+    min-height: 44px;
+    padding-inline: 17px;
+    gap: 8px;
+  }
+  .landing main .hero.home-hero.fld {
+    --rim: 0px;
+    --curve: 0px;
+    background: #f8fbff;
+  }
+  .landing .fld .fld-back {
+    background: #eff6ff;
+  }
+  .landing .fld .fld-sky {
+    background:
+      radial-gradient(ellipse at 15% 29%, #ffffffcf, transparent 53%),
+      linear-gradient(#dcecff 0%, #f2f8ff 50%, #f5faff99 69%, transparent 94%),
+      var(--atlas-serra) center bottom/auto 50% no-repeat,
+      #f5faff;
+  }
+  .landing .fld .fld-intro {
+    min-height: calc(100svh - 202px);
+    padding: clamp(88px, 12.2svh, 150px) 0 clamp(14px, 2svh, 26px);
+  }
+  .landing .fld .fld-intro .introcopy,
+  .landing .fld-demo {
+    width: calc(100% - var(--phone-edge) * 2);
+  }
+  .landing .fld .fld-intro .home-offer {
+    margin-bottom: clamp(16px, 2.45svh, 28px);
+    font-size: clamp(12px, 3.25vw, 14px);
+    color: #174995;
+    letter-spacing: -0.012em;
+    background: #ffffffad;
+    border-color: #c9ddfb;
+    min-height: 44px;
+    padding: 5px 13px;
+    box-shadow: 0 4px 15px -6px #2542821f;
+  }
+  .landing .fld .fld-intro .home-offer svg:first-child {
+    color: #1762d7;
+  }
+  .landing .fld .fld-intro .home-profile h1 {
+    font-size: clamp(41px, 13.45vw, 72px);
+    font-weight: 480;
+    line-height: 1;
+    letter-spacing: -0.055em;
+  }
+  .landing .fld .fld-intro .home-profile[data-mode="1"] h1 {
+    font-size: min(11.5vw, 62px);
+  }
+  .landing .fld .fld-intro .home-profile h1 em {
+    color: #174dc3;
+  }
+  .landing .fld .fld-intro .hero__lead {
+    margin: 12px auto clamp(20px, 3svh, 32px);
+    max-width: 34ch;
+    line-height: 1.47;
+    color: #385577;
+    font-size: clamp(16px, 4.3vw, 19px);
+    letter-spacing: -0.012em;
+  }
+  .landing .home-hero.fld .audiences {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-bottom: 14px;
+    background: #dfeafa;
+    border: 1px solid #ccdff9;
+    border-radius: 20px;
+  }
+  .landing .fld .audiences button {
+    padding: 9px 2px;
+    min-height: 58px;
+    flex-direction: column;
+    gap: 5px;
+    color: #384f72;
+    line-height: 1.2;
+    font-size: clamp(13px, 3.45vw, 15px);
+  }
+  .landing .fld .audiences button[aria-pressed="true"] {
+    color: #1047bc;
+    font-weight: 620;
+  }
+  .landing .fld .audiences button svg {
+    display: block;
+    width: 20px;
+    height: 20px;
+  }
+  .landing .fld .audiences .profile-long,
+  .landing .fld .demolinks .windows-link {
+    display: none;
+  }
+  .landing .fld .profile-short {
+    display: inline;
+  }
+  .landing .home-hero.fld .askbox {
+    padding: 15px 13px 12px;
+    border-radius: 22px;
+    background: white;
+    border-color: #c7daf8;
+    box-shadow:
+      0 15px 35px -14px #21457a33,
+      0 3px 9px #4067a50b;
+  }
+  .landing .fld .composer-title {
+    font-weight: 600;
+    font-size: 14px;
+    color: #17345a;
+  }
+  .landing .fld .composer-title span {
+    font-size: 12px;
+    font-weight: 450;
+  }
+  .landing .fld .askbox textarea {
+    min-height: 64px;
+    padding-top: 8px;
+    font-size: 16px;
+  }
+  .landing .fld .askbox .submit {
+    font-size: 15px;
+    padding-inline: 17px;
+  }
+  .landing .fld .asktoolbar .attach {
+    border-color: #d8e5f9;
+    background: #f3f7ff;
+  }
+  .landing .home-hero.fld .demolinks {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 12px;
+  }
+  .landing .fld .demolinks :is(a.phone-chat, a:first-child) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    gap: 7px;
+    min-height: 44px;
+    color: #092c62;
+  }
+  .landing .fld .demolinks a svg {
+    width: 18px;
+    height: 18px;
+    color: #1652ba;
+  }
+  .landing .fld .fld-demo {
+    padding-bottom: 11svh;
+  }
+  .landing .fld .fld-hint {
+    background: white;
+    margin-top: 18px;
+  }
+  .landing .fld .hero__window.app-frame {
+    border-radius: 20px;
+  }
+  .landing .fld .expand-example {
+    min-height: 60px;
+  }
+  .landing .fld .fld-walk {
+    background: white;
+  }
+  .landing .fld .fld-heading {
+    text-wrap: balance;
+  }
+  .landing.inside-page
+    .section:first-child:not(.prices)
+    .wrap.split
+    > div:first-child
+    > .cta,
+  .landing.inside-page .walk-actions .cta {
+    width: 100%;
+    min-height: 50px;
+  }
+  .landing.inside-page .section:first-child:not(.prices) h1 {
+    font-size: clamp(38px, 11.6vw, 60px);
+    line-height: 1.02;
+    text-wrap: balance;
+  }
+  .landing.inside-page .section:first-child h1 + p {
+    font-size: 16px;
+    line-height: 1.52;
+    margin: 15px 0 21px;
+    text-wrap: pretty;
+  }
+  .landing.inside-page .section:first-child .wrap.split {
+    gap: 24px;
+  }
+  .landing.inside-page .help-search input {
+    min-height: 54px;
+    font-size: 16px;
+  }
+  .landing.inside-page .questions .help-topics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .landing.inside-page .questions .help-topics button {
+    padding: 0 12px;
+    min-height: 44px;
+    font-size: 14px;
+  }
+  .landing .section .study-links {
+    max-width: 100%;
+    margin-top: 14px;
+  }
+  .landing .section .study-links a {
+    min-height: 50px;
+  }
+  .landing .section .walk-actions {
+    justify-content: center;
+    gap: 8px;
+  }
+  .landing .section .plans-top .compare-action {
+    min-height: 44px;
+  }
+  .landing .section .quiz,
+  .landing .section .answers {
+    padding: clamp(16px, 5vw, 24px);
+    border-radius: 22px;
+  }
+  .landing .section .quiz button {
+    min-height: 52px;
+  }
+  .landing .asktoolbar,
+  .desk .asktoolbar {
+    gap: 5px;
+  }
+  .landing .asktoolbar button,
+  .desk .asktoolbar button {
+    min-height: 44px;
+  }
+  .landing .asktoolbar .attach,
+  .desk .asktoolbar .attach {
+    width: 44px;
+    padding-inline: 0;
+    justify-content: center;
+  }
+  .desk .roomtop {
+    padding-inline: 12px;
+    gap: 8px;
+    min-height: 68px;
+  }
+  .desk .roomtop :is(.for-phone, .chat-theme, .back-start, .close-example) {
+    min-height: 44px;
+    min-width: 44px;
+    border-radius: 50px;
+    background: color-mix(in srgb, var(--panel) 69%, transparent);
+    border: 1px solid var(--line);
+  }
+  .desk .roomtop .room-name b {
+    font-size: 15px;
+  }
+  .desk .roomtop .back-start {
+    padding-inline: 16px;
+    font-size: 14px;
+  }
+  .desk .empty-scroll {
+    padding-block: 14px max(24px, env(safe-area-inset-bottom));
+  }
+  .desk .welcome h1 {
+    font-size: clamp(32px, 9.8vw, 48px);
+    letter-spacing: -0.05em;
+  }
+  .desk .welcome p {
+    font-size: 16px;
+    line-height: 1.5;
+    text-wrap: balance;
+  }
+  .desk .quick-tools {
+    gap: 10px;
+  }
+  .desk .quick-tools button {
+    min-height: 62px;
+    padding: 10px 15px;
+    gap: 14px;
+    border-radius: 17px;
+  }
+  .desk .quick-tools button .tool-art {
+    width: 32px;
+    height: 34px;
+  }
+  .desk .quick-tools .tool-caption {
+    font-size: 15px;
+  }
+  .desk .quick-tools .tool-caption small {
+    display: block;
+    font-size: 13px;
+    line-height: 1.3;
+    color: var(--dim);
+  }
+  .desk .example-link {
+    font-size: 14px;
+    min-height: 44px;
+    margin-top: 16px;
+  }
+  .desk .chat-drawer .rail-actions button,
+  .desk .chat-drawer .rail-end button {
+    min-height: 46px;
+  }
+  .desk .chat-drawer .chat-rail {
+    padding-bottom: max(14px, env(safe-area-inset-bottom));
+  }
+  .desk .chat-drawer .rail-actions {
+    padding-block: 4px;
+  }
+  .desk .chat-drawer .rail-actions button svg {
+    color: var(--ice);
+  }
+  .desk .chat-drawer .newturn {
+    justify-content: center;
+  }
+  .landing .askbox select,
+  .desk .askbox select,
+  dialog :is(input:not([type="checkbox"], [type="radio"]), textarea, select) {
+    font-size: 16px;
+  }
+  .desk .askbox textarea,
+  .desk .askbox .filetag {
+    font-size: 16px;
+  }
+  .desk .askbox {
+    border-radius: 22px;
+  }
+  .desk .chat-turn .message-text {
+    overflow-wrap: anywhere;
+  }
+  .desk .room:not(.empty-chat) .dock {
+    padding-bottom: max(12px, env(safe-area-inset-bottom));
+  }
+
+  .landing .home-hero.fld .askbox .submit {
+    min-width: 44px;
+    flex-shrink: 0;
+  }
+  .landing .fld .fld-demo {
+    margin-inline: auto;
+  }
+  .atlas-modal .access-layout .access-art {
+    background:
+      linear-gradient(180deg, #f0f6ff55, transparent),
+      var(--atlas-serra) center 76% / cover;
+    padding: 22px;
+    min-height: 98px;
+  }
+  .atlas-modal .access-main {
+    padding: 24px clamp(18px, 5.5vw, 28px) 18px;
+  }
+  .atlas-modal .access-main form {
+    gap: 16px;
+    margin-top: 20px;
+  }
+  .atlas-modal .access-main .access-field input {
+    height: 52px;
+    font-size: 16px;
+    border-radius: 15px;
+  }
+  .atlas-modal .access-main .access-switch {
+    padding-top: 8px;
+    margin-top: 16px;
+  }
+  .atlas-modal .access-main .access-switch button {
+    min-height: 44px;
+  }
+  .atlas-modal .access-main .access-note {
+    text-wrap: balance;
+  }
+  .atlas-modal .access-layout .dismiss {
+    background: #ffffffbc;
+    border: 1px solid #fff;
+    min-width: 44px;
+    min-height: 44px;
+  }
+  html:not([data-atlas-night]) .landing.inside-page main > .section:first-child {
+    background: linear-gradient(#deecff, #f2f7ff 32%, white 78%);
+  }
+  .landing.inside-page .section.prices .plans-top h1 {
+    font-size: clamp(31px, 9.65vw, 48px);
+  }
+  .landing .section .help-topics button {
+    flex: 1;
+    white-space: nowrap;
+  }
+  .landing .section.study-area .quiz {
+    text-align: left;
+  }
+}
+@media (max-width: 390px) {
+  .landing .home-hero.fld .askbox .submit {
+    padding-inline: 12px;
+    gap: 5px;
+  }
+  .landing .home-hero.fld .askbox .submit:has(span) {
+    width: auto;
+  }
+  .landing .home-hero.fld .askbox .submit span {
+    display: inline;
+  }
+  .landing .home-hero.fld .askbox .submit svg {
+    width: 17px;
+  }
+  .landing .fld .home-profile[data-mode="2"] ~ .askbox .submit span {
+    display: none;
+  }
+  .landing .fld .home-profile[data-mode="2"] ~ .askbox .submit {
+    padding: 0;
+    width: 44px;
+  }
+  .landing.inside-page .questions .help-topics button {
+    padding-inline: 7px;
+    font-size: 13px;
+  }
+}
+@media (max-width: 350px) {
+  .landing .home-hero.fld .askbox .submit:has(span) {
+    width: 44px;
+    padding: 0;
+  }
+  .landing .home-hero.fld .askbox .submit span {
+    display: none;
+  }
+  .landing .home-hero.fld .composer-title {
+    font-size: 12px;
+    padding-inline: 2px;
+  }
+  .landing .home-hero.fld .composer-title span {
+    font-size: 11px;
+  }
+  .landing .home-hero.fld .demolinks {
+    gap: 10px;
+  }
+  .landing .fld .demolinks :is(a.phone-chat, a:first-child) {
+    font-size: 13px;
+  }
+  .landing .home-hero.fld .askbox textarea {
+    padding-inline: 2px;
+  }
+  .landing.inside-page .questions .help-topics button {
+    font-size: 12px;
+    padding-inline: 4px;
+  }
+}
+@media (max-width: 600px) and (max-height: 825px) {
+  .landing .fld .fld-hint {
+    display: none;
+  }
+}
+@media (max-width: 600px) and (max-height: 760px) {
+  .landing .fld .fld-intro {
+    min-height: calc(100svh - 124px);
+    padding: 86px 0 16px;
+  }
+  .landing .fld .fld-intro .home-offer {
+    margin-bottom: 14px;
+  }
+  .landing .fld .fld-intro .hero__lead {
+    margin-block: 8px 16px;
+  }
+  .landing .home-hero.fld .audiences {
+    margin-bottom: 10px;
+  }
+  .landing .home-hero.fld .askbox textarea {
+    height: 54px;
+    min-height: 54px;
+  }
+  .landing .home-hero.fld .demolinks {
+    margin-top: 9px;
+  }
+  .landing .fld .fld-sky {
+    background-size:
+      auto,
+      auto,
+      auto 35%;
+  }
+  .landing .fld .fld-demo {
+    padding-bottom: 56px;
+  }
+  .desk .quick-tools .tool-caption small {
+    display: none;
+  }
+  .desk .quick-tools button {
+    min-height: 50px;
+    padding-block: 7px;
+  }
+  .desk .quick-tools {
+    gap: 8px;
+  }
+  .desk .welcome p {
+    font-size: 15px;
+  }
+  .desk .empty-scroll {
+    padding-block: 6px max(16px, env(safe-area-inset-bottom));
+  }
+  .desk .roomtop {
+    min-height: 58px;
+  }
+  .desk .welcome {
+    margin-bottom: 16px;
+  }
+}
+@media (max-height: 660px) and (max-width: 600px) {
+  .landing .fld .fld-intro {
+    min-height: 100svh;
+    padding: 80px 0 36px;
+  }
+  .landing .fld .home-actions .demolinks a {
+    background: #ffffffde;
+    border-radius: 22px;
+    padding-inline: 12px;
+  }
+  .landing .fld .fld-demo {
+    padding-top: 14px;
+  }
+  .desk .empty-chat .chat-sky {
+    height: 48px;
+  }
+  .desk .empty-chat .welcome p {
+    font-size: 14px;
+  }
+  .desk .empty-chat .welcome {
+    margin-bottom: 12px;
+  }
+  .desk .empty-chat .example-link {
+    margin-top: 12px;
+  }
+  .atlas-modal .access-layout .access-art {
+    min-height: 74px;
+    padding: 18px;
+  }
+}
+@media (max-width: 960px) and (max-height: 475px) {
+  .landing .topbar #navigation.expanded {
+    inset-block-start: calc(100% + 17px);
+  }
+  .landing .phone-links {
+    max-height: calc(100dvh - 194px);
+    grid-template-columns: 1fr 1fr;
+    gap: 0 16px;
+  }
+  .landing .phone-links button {
+    font-size: 14px;
+    min-height: 48px;
+    gap: 8px;
+  }
+  .landing .phone-links .phone-login {
+    margin-top: 4px;
+  }
+  .landing .phone-links button svg:last-child {
+    display: none;
+  }
+}

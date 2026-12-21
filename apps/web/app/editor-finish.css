@@ -1,0 +1,291 @@
+.app.studio:not(.dark) {
+  --bg: #edf3fc;
+  --soft: #f6f9fe;
+  background: linear-gradient(155deg, #f6faff, #eaf1fb 68%, #f0f6fc);
+}
+.studio .library-rail .project-scroll button[aria-current] {
+  box-shadow: inset 3px 0 var(--blue);
+}
+.studio .library-account b {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.project-list .project-label {
+  padding: 12px 0 6px 8px;
+  gap: 7px;
+}
+.project-list .project-label button {
+  padding: 0;
+  width: 40px;
+  min-height: 40px;
+  margin-left: auto;
+}
+.project-label button svg {
+  width: 17px;
+}
+.project-label button[aria-pressed="true"] {
+  color: var(--blue);
+  background: var(--accent);
+}
+.studio .project-path,
+.studio .reading-time {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  letter-spacing: 0.002em;
+  color: var(--muted);
+}
+.studio .reading-time {
+  margin-right: auto;
+}
+.studio .project-path svg,
+.reading-time svg {
+  width: 15px;
+  height: 15px;
+}
+.studio .project-path svg:first-child {
+  color: var(--blue);
+}
+.studio .project-heading {
+  margin-block: 20px;
+}
+.studio .title-row h1 {
+  font-size: clamp(29px, 2.4vw, 38px);
+  font-weight: 590;
+}
+.studio .project-title small {
+  font-size: 13px;
+}
+.studio .project-path {
+  margin-bottom: 5px;
+}
+.studio.zen .project-path {
+  display: none;
+}
+.studio .project-actions button:first-child {
+  box-shadow: 0 3px 10px #142a5208;
+}
+.studio .sources-pane,
+.studio .review-pane,
+.studio .paper-view {
+  animation: none;
+}
+.app.studio :is(.sources-pane, .review-pane) {
+  box-shadow:
+    0 8px 28px -18px #10284e30,
+    0 1px 3px #10284e06;
+  border-radius: 18px;
+}
+.studio .pane-heading h2 {
+  font-size: 19px;
+  letter-spacing: -0.03em;
+}
+.studio .review-pane .review-top {
+  background: var(--paper);
+}
+.studio .pane-heading > svg {
+  width: 34px;
+  height: 34px;
+  padding: 8px;
+  background: var(--accent);
+  border-radius: 10px;
+}
+.studio .review-modes {
+  gap: 4px;
+}
+.studio .review-modes button:first-child,
+.studio .file-actions button:first-of-type {
+  background: var(--accent);
+  color: var(--blue);
+  border-radius: 11px;
+}
+.studio .review-pane:is(:focus-within) {
+  box-shadow: 0 10px 35px -18px #0b38702b;
+}
+.studio .review-pane :is(textarea.manuscript, .paper-view) {
+  line-height: 1.8;
+  background: var(--paper);
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+.studio:not(.dark) .review-pane textarea.manuscript::selection {
+  background: #bfdefe;
+}
+.studio .review-pane .paper-view {
+  overflow-wrap: anywhere;
+}
+.studio .paper-view h2 {
+  font:
+    540 clamp(28px, 2.5vw, 40px)/1.1 "Newsreader Variable",
+    Georgia,
+    serif;
+  letter-spacing: -0.04em;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--border);
+  margin: 0 0 22px;
+}
+.studio .paper-view h3 {
+  color: var(--blue);
+  font:
+    590 1.1em/1.35 "Host Grotesk Variable",
+    sans-serif;
+  letter-spacing: -0.02em;
+}
+.studio .paper-view blockquote {
+  background: var(--soft);
+  border-left: 3px solid var(--blue);
+  padding: 10px 18px;
+  border-radius: 0 9px 9px 0;
+}
+.studio .paper-view .line-break {
+  line-height: 0.68;
+}
+.studio .review-info {
+  padding: 9px 18px;
+  background: var(--soft);
+}
+.studio .file-actions {
+  padding: 9px 18px;
+  gap: 9px;
+}
+.studio .review-find {
+  padding: 10px 16px;
+  display: grid;
+  gap: 5px;
+  border-bottom: 1px solid var(--border);
+  background: var(--soft);
+}
+.review-find > div {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.studio .review-find input[type="text"] {
+  width: 0;
+  flex: 1;
+  min-width: 0;
+  min-height: 36px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  font-size: 14px;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--border);
+}
+.studio .review-find button {
+  min-height: 36px;
+  padding: 0 9px;
+  color: var(--blue);
+  font-size: 14px;
+}
+.studio .review-find svg {
+  width: 16px;
+}
+.studio .hit-context {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.studio .hit-context mark {
+  padding: 1px 2px;
+  background: #ffdf8f;
+  color: #1e2038;
+}
+.studio .find-control {
+  margin-left: auto;
+}
+.studio .find-control[aria-expanded="true"] {
+  background: var(--accent);
+  color: var(--blue);
+}
+.studio .outline-control {
+  margin-left: 0;
+}
+@media (min-width: 981px) {
+  .studio .format-bar {
+    gap: 5px;
+    padding: 6px 12px;
+  }
+  .studio .format-bar button {
+    min-width: 38px;
+  }
+  .studio .sources-pane .pane-heading,
+  .studio .review-top {
+    min-height: 70px;
+  }
+}
+@media (max-width: 980px) {
+  .studio .reading-time {
+    display: none;
+  }
+  .studio .review-top {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 820px) {
+  .studio .project-path {
+    display: none;
+  }
+  .studio .project-heading {
+    margin-block: 14px;
+  }
+  .studio .review-pane:has(.review-find) {
+    min-height: 775px;
+  }
+  .studio .review-find {
+    padding: 7px;
+  }
+  .studio .review-find > div {
+    gap: 2px;
+  }
+  .studio .review-find input[type="text"] {
+    font-size: 16px;
+  }
+  .studio .file-actions {
+    padding: 8px;
+    gap: 0;
+  }
+  .studio .review-pane .format-bar button {
+    min-width: 36px;
+  }
+}
+@media (max-width: 365px) {
+  .studio .review-pane .format-bar button {
+    min-width: 32px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .studio
+    :is(.project-scroll button, .format-bar button, .project-actions button)
+    svg {
+    transition: transform 0.22s ease;
+  }
+  .studio
+    :is(
+      .project-scroll button,
+      .format-bar button,
+      .project-actions button
+    ):hover:not(:disabled)
+    svg {
+    transform: translateY(-1px) scale(1.08);
+  }
+}
+
+.studio .review-find small[role="status"] {
+  padding-inline: 5px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.studio .review-pane:has(.review-find) {
+  overflow-y: auto;
+}
+.studio .review-pane:has(.review-find) > :not(.manuscript, .paper-view) {
+  flex-shrink: 0;
+}
+@media (min-width: 811px) and (max-height: 780px) {
+  .studio .workspace-grid:has(.review-find) {
+    min-height: 630px;
+  }
+}

@@ -1,0 +1,802 @@
+/* Atlas — shared typography and interactive states */
+:root {
+  --serif: "Newsreader Variable", Georgia, serif;
+  --settle: cubic-bezier(0.2, 0.78, 0.23, 1);
+}
+.landing :is(h1, h2) em,
+.desk .welcome em,
+.studio .new-library h1 em,
+.access-line em {
+  font-family: var(--serif);
+  font-weight: 440;
+  letter-spacing: -0.046em;
+}
+.landing :is(h1, h2) em {
+  line-height: 1.02;
+}
+.landing .section:not(.prices) :is(h1, h2:not(.answers h2)) {
+  line-height: 1.08;
+}
+.skip:focus-visible {
+  outline: 3px solid #0a3073;
+  color: #0a3073;
+  border-radius: 10px;
+}
+.landing .section h1 em {
+  margin-top: 0.06em;
+}
+.landing .section h1,
+.landing .section .wrap > h2,
+.landing .section .split h2:not(.answers h2) {
+  font-family: var(--serif);
+  font-weight: 460;
+  letter-spacing: -0.052em;
+}
+.landing.inside-page .section h1 {
+  font-size: clamp(53px, 5.35vw, 82px);
+}
+.landing .topbar {
+  padding-top: 13px;
+}
+.landing .topbar #navigation {
+  margin-top: 18px;
+}
+@media (min-width: 1160px) {
+  .landing .topbar {
+    height: 108px;
+    display: grid;
+    grid-template-columns: 1fr min(55%, 710px) 1fr;
+    align-items: center;
+  }
+  .landing .topbar > a {
+    justify-self: start;
+  }
+  .landing .topbar #navigation {
+    width: 100%;
+  }
+  .landing .topactions {
+    justify-self: end;
+    gap: clamp(12px, 1.5vw, 26px);
+  }
+}
+@media (max-width: 1159px) {
+  .landing .topbar {
+    height: 97px;
+  }
+}
+@media (max-width: 960px) {
+  .landing .topbar {
+    height: 84px;
+    padding-top: 12px;
+  }
+  .landing .topbar #navigation.expanded {
+    margin-top: 0;
+  }
+}
+@media (max-height: 735px) and (min-width: 961px) {
+  .landing .topbar {
+    height: 99px;
+  }
+}
+.landing.inside-page {
+  position: relative;
+  isolation: isolate;
+  background: white;
+}
+.landing.inside-page:before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: min(72svh, 740px);
+  background:
+    linear-gradient(#eff7ff70, #f4faffbf 57%, #fff),
+    var(--atlas-ceu) center top / 102% 158%;
+  z-index: -1;
+}
+.landing.inside-page main > section:first-child:before {
+  opacity: 0.29;
+  background-size: 100% min(58%, 480px);
+  mask-image: linear-gradient(transparent 55%, black 98%);
+}
+.landing.inside-page .split h1 + p {
+  text-wrap: pretty;
+}
+@media (min-width: 961px) {
+  .landing.inside-page
+    main
+    > .section:is(.walkthrough, .study-area, .questions) {
+    min-height: calc(100svh - 108px);
+    padding-block: clamp(52px, 6.8vh, 90px) clamp(88px, 13vh, 160px);
+  }
+  .landing.inside-page .split {
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  }
+  .landing.inside-page :is(.study-area, .questions, .walkthrough) .split {
+    align-items: center;
+  }
+  .landing.inside-page :is(.study-area, .questions) .split > div:first-child {
+    padding-top: 0;
+  }
+}
+.landing .workflow button {
+  align-items: start;
+  padding: 16px 6px;
+  gap: 16px;
+}
+.landing .workflow button > span:first-child {
+  width: 35px;
+  height: 35px;
+  display: grid;
+  place-items: center;
+  background: #eff5fb;
+  border: 1px solid #cfdfef;
+  padding-top: 0;
+  border-radius: 50%;
+  transition:
+    background 0.22s,
+    color 0.22s;
+}
+.landing .workflow button[aria-pressed="true"] > span:first-child {
+  background: #174cb9;
+  color: white;
+  border-color: #174cb9;
+}
+.landing .workflow strong {
+  display: block;
+  line-height: 35px;
+}
+.landing .workflow button span span {
+  margin: 2px 0 2px;
+}
+.landing .workflow svg {
+  margin-top: 7px;
+  transition: transform 0.32s var(--settle);
+}
+.landing .preview-stage {
+  position: relative;
+  min-height: clamp(468px, 39vw, 565px);
+  padding: 9% 10%;
+  box-shadow:
+    0 24px 55px -29px #102d545c,
+    inset 0 0 0 1px #203b5e25;
+}
+.landing .stepfile {
+  border: 1px solid white;
+  background: linear-gradient(160deg, #fff, #f4f8feef);
+  box-shadow:
+    0 4px 0 -1px #ced9ec,
+    0 10px 0 -3px #ffffffbb,
+    0 24px 30px -9px #0919394f;
+  gap: 15px;
+}
+.landing .stepfile span {
+  font: 460 clamp(22px, 2vw, 30px)/1.21 var(--serif);
+}
+
+.landing .preview-stage {
+  isolation: isolate;
+  overflow: hidden;
+  padding-block: 54px 70px;
+}
+.preview-stage::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    linear-gradient(160deg, #061a386e, #0e305fbb),
+    var(--stage-photo) center/cover;
+}
+.preview-stage[data-step="0"] {
+  --stage-photo: var(--atlas-mesa);
+}
+.preview-stage[data-step="1"] {
+  --stage-photo: var(--atlas-tribunal);
+}
+.preview-stage[data-step="2"] {
+  --stage-photo: var(--atlas-escrita);
+}
+.landing .stage-sheet {
+  display: grid;
+  gap: 16px;
+}
+.landing .stage-sheet small {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.landing .stage-sheet > div {
+  font-size: clamp(15px, 1.3vw, 20px);
+  letter-spacing: -0.03em;
+}
+.landing .stage-sheet > div svg {
+  flex: none;
+}
+.landing .stage-sheet blockquote {
+  margin: 4px 0;
+  padding-left: 16px;
+  border-left: 3px solid #5489f5;
+  font: italic 465 clamp(24px, 2.1vw, 34px)/1.18 var(--serif);
+  letter-spacing: -0.03em;
+}
+.landing .stage-sheet mark {
+  color: inherit;
+  background: linear-gradient(
+    transparent 58%,
+    #fbe6a9 58%,
+    #fbe6a9 91%,
+    transparent 91%
+  );
+}
+.landing .stage-sheet cite {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font: 500 14px var(--font-text);
+  color: #254e86;
+}
+.landing .stage-sheet ol {
+  display: grid;
+  gap: 9px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.landing .stage-sheet li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font: 490 19px var(--serif);
+}
+.landing .stage-sheet li::after {
+  content: "";
+  flex: 1;
+  height: 5px;
+  border-block: 1px solid #c9d9ef;
+}
+.landing .walk-progress {
+  display: flex;
+  gap: 4px;
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  translate: -50%;
+}
+.landing .walk-progress button {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 44px;
+  padding: 0;
+  background: none;
+}
+.landing .walk-progress button::before {
+  content: "";
+  width: 25px;
+  height: 4px;
+  border-radius: 6px;
+  background: #ffffff8c;
+  transition:
+    background 0.3s,
+    width 0.35s var(--settle);
+}
+.landing .walk-progress button:is(:hover, [aria-pressed="true"])::before {
+  background: white;
+  width: 40px;
+}
+.landing .walk-progress button:focus-visible {
+  outline: 2px solid white;
+}
+.landing .course-price {
+  position: absolute;
+  top: 20px;
+  right: 18px;
+  z-index: 1;
+  padding: 7px 13px;
+  border-radius: 18px;
+  background: #fff;
+  color: #13315c;
+  font-weight: 600;
+  font-size: 14px;
+  box-shadow: 0 3px 10px #0c233329;
+}
+.landing .answers summary {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+}
+.landing .answers summary svg.topic-icon {
+  width: 35px;
+  height: 35px;
+  padding: 8px;
+  background: #edf4ff;
+  border-radius: 11px;
+  color: #2457b5;
+  transform: none;
+  transition:
+    background 0.25s,
+    color 0.25s;
+}
+.landing .answers details[open] summary svg.topic-icon {
+  background: #174bbf;
+  color: white;
+}
+.landing .answers details[open] summary svg:last-child {
+  transform: rotate(180deg);
+}
+.landing .help-search:focus-within {
+  box-shadow: 0 0 0 3px #245ad42e;
+  border-color: #265bd6;
+}
+.landing
+  :is(.stepfile, .answers, .help-topics, .workflow, .moretools)
+  :is(button, a, summary):focus-visible,
+.landing .academy .course:focus-visible {
+  outline: 3px solid #2055c9;
+  outline-offset: 3px;
+}
+@media (min-width: 681px) {
+  .landing .questions .answers details[open] p {
+    margin-left: 47px;
+  }
+}
+.landing .voice,
+.landing .privacy,
+.landing footer.closing {
+  background:
+    radial-gradient(ellipse at 90% 0%, #204571 0%, transparent 60%), #0a213e;
+}
+.landing footer.closing,
+.landing:has(#planos) footer.closing {
+  background: #0b1e35;
+  min-height: auto;
+  padding-block: clamp(42px, 5vw, 75px);
+}
+@media (min-width: 961px) {
+  .landing:not(.inside-page) footer.closing {
+    min-height: 100svh;
+  }
+}
+.landing .footbrand > span:last-child {
+  font: 440 clamp(24px, 2.6vw, 40px)/1.2 var(--serif);
+  letter-spacing: -0.03em;
+}
+.landing .people blockquote {
+  font-family: var(--serif);
+  line-height: 1.35;
+}
+.landing .people figure {
+  border-top: 1px solid var(--line);
+  padding-top: 24px;
+}
+.landing .people figcaption {
+  margin-top: auto;
+}
+.landing .study-links {
+  max-width: 430px;
+}
+.landing .study-links a {
+  color: #174278;
+}
+.landing .study-links a:hover {
+  color: var(--blue);
+}
+.landing :is(.quiz, .answers, .coin-picker) {
+  border: 1px solid #d4e2ef;
+  box-shadow:
+    0 26px 62px -28px #133f6d42,
+    0 3px 12px #15325e09,
+    inset 0 2px 0 white;
+  border-radius: 26px;
+}
+.landing .quiztop b {
+  color: #145f53;
+}
+.landing .quiztop b svg {
+  width: 23px;
+  height: 23px;
+}
+.landing .quizsteps span {
+  height: 4px;
+  transition: background 0.32s;
+}
+.landing .quizsteps span.current {
+  background: #177260;
+}
+.landing .quiz h3 {
+  font-size: clamp(21px, 1.9vw, 28px);
+  font-weight: 545;
+  letter-spacing: -0.032em;
+  line-height: 1.3;
+}
+.landing .quiz > button:not(:disabled, .cta):hover {
+  color: #0c4aa5;
+  background: #f3f8ff;
+  border-color: #83a9e1;
+}
+.landing .quiz > button:not(:disabled):hover b {
+  background: #184fc0;
+  color: white;
+}
+.landing .academy .course {
+  border: 1px solid #dee8f3;
+}
+.landing .academy .course:hover {
+  box-shadow: 0 20px 44px -16px #112b4e29;
+}
+.landing .scene img {
+  object-position: center;
+}
+.landing .help-search {
+  padding: 5px 12px 5px 19px;
+  border-radius: 28px;
+  box-shadow: 0 7px 19px -9px #11376833;
+}
+.landing .help-search > svg {
+  color: var(--blue);
+}
+.landing .help-topics {
+  gap: 7px;
+}
+.landing .help-topics button {
+  padding-inline: 15px;
+  font-size: 14px;
+  min-height: 44px;
+  border-radius: 24px;
+  border: 1px solid #d5e2ef;
+  background: #ffffffda;
+}
+.landing .help-topics button:is(:hover, [aria-pressed="true"]) {
+  background: #153e87;
+  color: #fff;
+  text-decoration: none;
+}
+.landing .answers summary {
+  gap: 12px;
+}
+.landing .answers summary svg {
+  transition: transform 0.32s var(--settle);
+  color: #295287;
+}
+.landing .answers details[open] p {
+  margin: 2px 32px 18px 0;
+  text-wrap: pretty;
+}
+.landing .answers h2 {
+  font-size: 24px;
+  font-weight: 560;
+  letter-spacing: -0.035em;
+}
+.landing #planos .coin-gallery {
+  background: linear-gradient(165deg, #e6f4fa, #cee4fb);
+}
+.landing #planos .coin-gallery:before {
+  opacity: 0.38;
+}
+.landing #planos .coin-offer {
+  background: linear-gradient(#f7fbff, white 45%);
+}
+.landing #planos .coin-offer li svg {
+  transition:
+    color 0.32s,
+    background 0.32s;
+}
+.landing #planos [data-plan="pro"] .coin-heading span {
+  color: #774617;
+  background: #fff1cd;
+}
+.landing #planos .coin-offer .cta {
+  border-radius: 26px;
+}
+.landing #planos .coin-options {
+  backdrop-filter: blur(15px);
+}
+.landing .comparison-grid th {
+  font-weight: 580;
+}
+.landing #comparison {
+  box-shadow: var(--paper-shadow);
+}
+.landing .home-hero ~ .writing {
+  background: radial-gradient(ellipse at 74% 46%, #ccdfef, #f4f9fc 64%, white);
+}
+.landing .writing .manuscript {
+  border: 1px solid #d2e0ee;
+  border-radius: 22px;
+}
+.landing .writing .paper {
+  line-height: 1.64;
+}
+.landing .checkpoints svg {
+  color: #135dab;
+}
+
+/* The workspace uses the same type and paper colours in both themes. */
+.desk .welcome h1,
+.studio .new-library h1,
+.access-line {
+  font-family: var(--serif);
+  font-weight: 460;
+  letter-spacing: -0.05em;
+  line-height: 1.05;
+}
+.desk .welcome h1 {
+  font-size: clamp(42px, 5vw, 72px);
+  margin: 17px 0 11px;
+}
+.desk .welcome p {
+  max-width: 52ch;
+}
+.desk .room.empty-chat {
+  background:
+    radial-gradient(ellipse at 50% 40%, var(--panel), transparent 68%),
+    linear-gradient(175deg, var(--sky), var(--canvas) 64%);
+}
+.desk .room.empty-chat:before {
+  opacity: 0.64;
+}
+.desk.midnight .room.empty-chat:before {
+  opacity: 0.25;
+}
+.desk .roomtop :is(button, .back-start):hover,
+.desk .newturn {
+  border-radius: 24px;
+}
+.desk .quick-tools button {
+  box-shadow: 0 5px 18px -9px #0a274930;
+  background: color-mix(in srgb, var(--panel) 94%, transparent);
+  min-height: 69px;
+}
+.desk .askbox {
+  border-radius: 23px;
+  transition:
+    box-shadow 0.26s,
+    border-color 0.26s;
+}
+.desk .askbox:focus-within {
+  border-color: var(--ice);
+  box-shadow:
+    0 0 0 4px var(--active),
+    var(--shadow);
+}
+.desk .chat-turn.user {
+  border-radius: 22px 22px 6px 22px;
+}
+.desk .chat-turn.assistant .speaker {
+  color: var(--ice);
+}
+.desk .rail-actions > button,
+.desk .rail-end > button {
+  border-radius: 13px;
+}
+.atlas-modal.access .access-line {
+  font-size: clamp(39px, 4.2vw, 49px);
+  max-width: 12ch;
+}
+.atlas-modal .access-art {
+  background: var(--atlas-ceu) 58% 100% / cover;
+}
+.atlas-modal .access-main h2 {
+  font: 480 39px/1.1 var(--serif);
+  letter-spacing: -0.043em;
+}
+.atlas-modal .access-main .primary {
+  border-radius: 28px;
+}
+.atlas-modal .toolkit .tool-choice {
+  border-radius: 16px;
+}
+.atlas-modal .toolkit .tool-choice:hover .tool-icon {
+  background: #1649bb;
+  color: #fff;
+}
+.atlas-modal .tool-icon {
+  transition:
+    background 0.24s,
+    color 0.24s;
+}
+.studio .paper-view :is(h2, h3) {
+  font-family: var(--serif);
+  font-weight: 540;
+}
+.studio .review-pane,
+.studio .sources-pane {
+  box-shadow: 0 10px 28px -16px #08244b21;
+}
+.studio .review-pane:focus-within {
+  border-color: color-mix(in srgb, var(--blue) 52%, var(--border));
+}
+.studio .review-pane textarea.manuscript {
+  caret-color: var(--blue);
+}
+.studio .review-pane textarea.manuscript::selection {
+  background: var(--accent);
+}
+.studio .review-pane :is(.review-top, .format-bar) {
+  background: var(--soft);
+}
+.studio .review-modes [aria-pressed="true"] {
+  box-shadow: 0 2px 6px #22467f17;
+}
+@media (max-width: 960px) {
+  .landing .preview-stage {
+    min-height: 420px;
+  }
+  .landing.inside-page .section h1 {
+    font-size: clamp(44px, 8.3vw, 66px);
+  }
+  .landing.inside-page .split {
+    grid-template-columns: 1fr;
+  }
+  .landing .study-links {
+    max-width: 100%;
+  }
+  .landing.inside-page main > .section:first-child:before {
+    background-size: auto 50%;
+    mask-image: linear-gradient(transparent 66%, #000);
+  }
+}
+@media (max-width: 680px) {
+  .landing.inside-page .section h1 {
+    font-size: clamp(39px, 10.7vw, 55px);
+  }
+  .landing .preview-stage {
+    min-height: 355px;
+    padding: 32px 5% 62px;
+  }
+  .landing .stepfile span {
+    font-size: 21px;
+  }
+  .landing .workflow button {
+    padding: 13px 1px;
+    gap: 10px;
+  }
+  .landing .workflow button strong {
+    font-size: 18px;
+  }
+  .landing .workflow button span span {
+    font-size: 15px;
+  }
+  .landing .answers h2 {
+    font-size: 20px;
+  }
+  .landing .help-topics button {
+    padding-inline: 10px;
+    font-size: 13px;
+  }
+  .landing .help-topics {
+    gap: 5px;
+  }
+  .landing .answers,
+  .landing .quiz {
+    border-radius: 20px;
+  }
+  .landing .quiz h3 {
+    font-size: 20px;
+  }
+  .desk .welcome h1 {
+    font-size: clamp(34px, 10vw, 46px);
+  }
+  .desk .quick-tools button {
+    min-height: 47px;
+  }
+  .atlas-modal .access-main h2 {
+    font-size: 31px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.landing):not(:has(:focus-visible)) {
+    scroll-behavior: smooth;
+  }
+  html[data-page-arrival]::view-transition-old(root) {
+    animation: atlas-public-out 0.25s ease-out both;
+  }
+  @keyframes atlas-public-out {
+    to {
+      opacity: 0;
+      translate: 0 -12px;
+    }
+  }
+
+  .landing
+    :is(
+      .cta,
+      .jump,
+      .subaction,
+      .demolinks a,
+      .sample-tools button,
+      .submit,
+      .footgrid a
+    )
+    svg,
+  .atlas-modal .tool-choice > svg,
+  .desk .quick-tools button > svg:last-child {
+    transition: translate 0.27s var(--settle);
+  }
+  .landing
+    :is(
+      .cta,
+      .jump,
+      .subaction,
+      .demolinks a,
+      .sample-tools button,
+      .submit,
+      .footgrid a
+    ):hover
+    .lucide-arrow-right,
+  .atlas-modal .tool-choice:hover > svg,
+  .desk .quick-tools button:hover > svg:last-child {
+    translate: 4px;
+  }
+  .landing :is(.cta, .subaction, .footgrid a):hover .lucide-arrow-up-right {
+    translate: 2px -2px;
+  }
+  .landing
+    :is(
+      .answers details[open] p,
+      .reason,
+      .answer-review,
+      #comparison,
+      .workflow button span span
+    ),
+  .atlas-modal .access-main form,
+  .studio :is(.paper-view, .outline-items, .source-lines, .new-library) {
+    animation: atlas-item-in 0.34s var(--settle) backwards;
+  }
+  .landing :is(.quiz > button, .quiz h3) {
+    animation: atlas-item-in 0.35s var(--settle) backwards;
+  }
+  .landing .quiz > button:nth-of-type(2) {
+    animation-delay: 0.05s;
+  }
+  .landing .quiz > button:nth-of-type(3) {
+    animation-delay: 0.1s;
+  }
+  .landing .stage-sheet {
+    animation: atlas-sheet-in 0.5s var(--settle) both;
+  }
+  .landing .quizsteps .current {
+    transform-origin: left;
+    animation: atlas-segment 0.5s var(--settle);
+  }
+  .atlas-modal[open]::backdrop {
+    animation: atlas-mist 0.24s ease-out;
+  }
+  .atlas-modal[open] .access-line {
+    animation: atlas-item-in 0.55s var(--settle);
+  }
+  .desk .archive .chosen,
+  .studio .project-scroll button {
+    transition:
+      background 0.22s,
+      box-shadow 0.22s;
+  }
+  .studio :is(.sources-pane, .review-pane) {
+    animation: atlas-item-in 0.38s var(--settle) backwards;
+  }
+  .studio .review-pane {
+    animation-delay: 0.06s;
+  }
+}
+@keyframes atlas-sheet-in {
+  from {
+    opacity: 0.22;
+    transform: translateY(14px) rotate(-1.25deg) scale(0.985);
+  }
+}
+@keyframes atlas-item-in {
+  from {
+    opacity: 0.25;
+    translate: 0 9px;
+  }
+}
+@keyframes atlas-segment {
+  from {
+    transform: scaleX(0.18);
+  }
+}
+@keyframes atlas-mist {
+  from {
+    opacity: 0;
+  }
+}

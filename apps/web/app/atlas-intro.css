@@ -1,0 +1,62 @@
+html[data-atlas-intro] {
+  --intro-bg: #e9e9eb;
+  --intro-ink: #304566;
+  overflow: hidden;
+}
+html[data-intro-night] {
+  --intro-bg: #000;
+  --intro-ink: #d5e5ff;
+}
+dialog.atlas-intro {
+  inset: 0;
+  position: fixed;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  background: var(--intro-bg);
+  color: var(--intro-ink);
+  overflow: hidden;
+  display: none;
+}
+html[data-atlas-intro] .atlas-intro {
+  display: grid;
+  place-items: center;
+  z-index: 10000;
+}
+dialog.atlas-intro::backdrop {
+  background: transparent;
+  backdrop-filter: none;
+}
+.atlas-intro .atlas-glass {
+  width: min(100vw, 100dvh, 540px);
+  aspect-ratio: 1;
+  pointer-events: none;
+}
+.atlas-intro button {
+  position: absolute;
+  bottom: max(20px, env(safe-area-inset-bottom));
+  right: max(22px, env(safe-area-inset-right));
+  font:
+    500 15px "Host Grotesk Variable",
+    sans-serif;
+  border-radius: 24px;
+}
+.atlas-intro button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+.atlas-intro[data-stage="leaving"] {
+  opacity: 0;
+  transition: opacity 240ms ease-in-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-atlas-intro] .atlas-intro {
+    display: none;
+  }
+}

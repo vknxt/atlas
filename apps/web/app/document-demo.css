@@ -1,0 +1,499 @@
+/* Keep the carousel and the page together at reading widths. */
+.landing #minuta {
+  background:
+    radial-gradient(ellipse 58% 75% at 77% 49%, #d2e3fa 0%, transparent 95%),
+    linear-gradient(180deg, #fff, #edf5ff 34%, #edf5ff 66%, #fff);
+  padding-block: clamp(54px, 8vh, 108px);
+}
+#minuta .wrap.split {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(46px, 6vw, 104px);
+}
+#minuta .split .draft-intro {
+  position: static;
+  text-align: center;
+  min-width: 0;
+}
+#minuta .draft-intro h2 {
+  margin: 0 auto;
+  font-size: clamp(52px, 5vw, 76px);
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+#minuta h2 em {
+  display: block;
+}
+#minuta .draft-intro p {
+  margin: 16px auto 10px;
+  max-width: 39ch;
+  font-size: 18px;
+  line-height: 1.5;
+  text-wrap: balance;
+  color: #3c5374;
+}
+.draft-guide {
+  display: flex;
+  flex-direction: column;
+}
+.draft-stage {
+  order: -1;
+}
+.draft-cycle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  margin: -6px auto -4px;
+  position: relative;
+}
+#minuta .draft-cycle button {
+  padding: 0;
+  height: 44px;
+  min-height: 44px;
+  width: clamp(38px, 4vw, 52px);
+  border: 0;
+  background: none;
+  color: var(--draft-tone);
+  justify-content: center;
+}
+.cycle-stop span {
+  width: 100%;
+  height: 4px;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #c8d9ef;
+  transition: background 0.25s;
+}
+.cycle-stop[aria-pressed="true"] span,
+.cycle-stop:hover span {
+  background: color-mix(in srgb, var(--stop-color) 35%, white);
+}
+.cycle-stop i {
+  display: block;
+  background: var(--stop-color);
+  height: 100%;
+  border-radius: inherit;
+  transform-origin: left;
+  transform: scaleX(0);
+  opacity: 0;
+}
+.cycle-stop[aria-pressed="true"] i {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cycle-stop i {
+    transition: opacity 0.28s ease;
+  }
+  .cycle-stop span {
+    transition:
+      box-shadow 0.28s,
+      background 0.28s;
+  }
+}
+.cycle-stop[aria-pressed="true"] span {
+  box-shadow: 0 0 0 1px var(--stop-color);
+}
+@media (prefers-reduced-motion: reduce) {
+  .cycle-stop[aria-pressed="true"] span {
+    background: var(--stop-color);
+  }
+}
+.draft-stage {
+  position: relative;
+  aspect-ratio: 1.72;
+  width: 100%;
+  border-radius: 22px;
+  background: #edf5ff;
+  mask-image:
+    linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent),
+    linear-gradient(0deg, transparent, #000 7%, #000 93%, transparent);
+  mask-composite: intersect;
+}
+.draft-stage:has(:focus-visible) {
+  mask: none;
+  outline: 3px solid #1b54d3;
+  outline-offset: 3px;
+  overflow: hidden;
+}
+.draft-stage [role="region"]:active {
+  cursor: grabbing !important;
+}
+.draft-captions {
+  display: grid;
+  align-items: center;
+}
+.draft-captions > div {
+  grid-area: 1/1;
+}
+.draft-inactive {
+  opacity: 0;
+  pointer-events: none;
+  user-select: none;
+}
+.draft-navigation {
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr) 46px;
+  align-items: center;
+  width: 100%;
+  margin: 4px auto 22px;
+  gap: 12px;
+  max-width: 465px;
+}
+#minuta .draft-navigation button {
+  padding: 0;
+  height: 46px;
+  width: 46px;
+  border-radius: 50%;
+  background: #ffffffc9;
+  border: 1px solid #ccdcf3;
+  box-shadow: 0 3px 10px #103d8510;
+  color: #174191;
+}
+#minuta .draft-navigation button:hover {
+  color: white;
+  background: #1746c7;
+}
+:is(.draft-advice, .draft-inactive) {
+  display: grid;
+  gap: 4px;
+  font-size: 15px;
+  color: #3f5775;
+  line-height: 1.38;
+  text-wrap: balance;
+}
+:is(.draft-advice, .draft-inactive) strong {
+  color: var(--caption-tone);
+  font-size: 17px;
+  letter-spacing: -0.02em;
+  font-weight: 620;
+}
+:is(.draft-advice, .draft-inactive) strong span {
+  margin-inline: 3px;
+}
+:is(.draft-advice, .draft-inactive) > span {
+  min-height: 2.76em;
+}
+#minuta .draft-intro .cta {
+  margin: 0;
+  min-height: 49px;
+}
+#minuta .manuscript {
+  position: relative;
+  min-width: 0;
+  border: 1px solid #fff;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow:
+    0 0 0 6px #ffffff7a,
+    0 24px 70px -28px #173f8255,
+    0 2px 10px #0c398313;
+}
+#minuta .sheetbar {
+  padding: 16px 5%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: linear-gradient(115deg, #f7fbff, #e9f2ff);
+  color: #112f5c;
+}
+.draft-icon {
+  flex: none;
+  width: 42px;
+  height: 44px;
+  border-radius: 13px;
+  background: linear-gradient(140deg, #3b7cff, #143caf);
+  box-shadow:
+    0 4px 10px #123c9622,
+    inset 0 1px 1px #ffffff70;
+  color: white;
+  display: grid;
+  place-items: center;
+}
+#minuta .draft-icon svg {
+  width: 22px;
+  height: 22px;
+}
+#minuta .sheetbar strong {
+  display: block;
+  font-size: 17px;
+  letter-spacing: -0.025em;
+  font-weight: 620;
+}
+#minuta .sheetbar div span {
+  display: block;
+  font-size: 13px;
+  color: #4f6583;
+}
+#minuta .writing-replay {
+  margin-left: auto;
+  flex: none;
+  background: #ffffffd6;
+  border-radius: 24px;
+  border: 1px solid #d1def1;
+  color: #1245ad;
+  padding-inline: 16px;
+  font-size: 14px;
+}
+#minuta .writing-replay svg {
+  width: 16px;
+  height: 16px;
+}
+#minuta .paper {
+  padding: clamp(18px, 2vw, 30px) 4%;
+  font: 400 clamp(16px, 1.26vw, 18px)/1.43 var(--serif);
+  color: #1a3151;
+  letter-spacing: -0.003em;
+}
+.draft-part {
+  padding: 13px 16px;
+  border-radius: 10px;
+  position: relative;
+}
+.draft-part[data-current="true"] {
+  background: color-mix(in srgb, var(--draft-tone) 5%, white);
+  box-shadow: inset 3px 0 var(--draft-tone);
+}
+.draft-line + .draft-line {
+  margin-top: 12px;
+}
+.draft-line[data-heading="true"] {
+  font: 620 13px/1.45 var(--font-text);
+  letter-spacing: 0.06em;
+  color: #1a4081;
+}
+.draft-line[data-heading="true"] + .draft-line {
+  margin-top: 5px;
+}
+.draft-part:first-child .draft-line:first-child {
+  font-size: 0.91em;
+  line-height: 1.55;
+}
+.draft-part:last-child {
+  font-size: 0.89em;
+  color: #445b78;
+}
+#minuta .paper .field {
+  background: #d8e9ff;
+  color: #1044a5;
+  border-radius: 3px;
+}
+.draft-pending {
+  color: #e1e7f0;
+}
+.draft-caret {
+  display: inline-block;
+  vertical-align: text-bottom;
+  height: 1.15em;
+  width: 0;
+  box-shadow: 0 0 0 1px var(--draft-tone);
+}
+.draft-source {
+  padding: 6px 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border-top: 1px solid #e2ebf7;
+  background: #f9fbff;
+  font-size: 13px;
+  color: #536886;
+}
+#minuta .draft-source a {
+  color: #1749b0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 530;
+}
+#minuta .draft-source a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+#minuta .draft-source svg {
+  width: 16px;
+  height: 16px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .draft-captions > div {
+    transition:
+      opacity 0.34s ease,
+      transform 0.55s var(--settle),
+      filter 0.42s ease;
+  }
+  .draft-captions .draft-advice {
+    transition-delay: 0.085s;
+  }
+  .draft-captions .draft-inactive {
+    transform: translateY(-8px);
+    filter: blur(3px);
+  }
+  .draft-captions .draft-advice ~ .draft-inactive {
+    transform: translateY(9px);
+  }
+  .draft-part {
+    transition:
+      box-shadow 0.38s,
+      background 0.38s;
+  }
+  [data-writing="true"] .draft-caret {
+    animation: draft-blink 0.86s step-end infinite;
+  }
+  @keyframes draft-blink {
+    50% {
+      opacity: 0;
+    }
+  }
+}
+@media (max-width: 1159px) {
+  #minuta .wrap.split {
+    width: 92%;
+    gap: 32px;
+    grid-template-columns: minmax(0, 0.87fr) minmax(0, 1fr);
+  }
+  #minuta .paper {
+    padding: 18px 16px;
+  }
+  .draft-part {
+    padding: 12px;
+  }
+}
+@media (max-width: 960px) {
+  #minuta .wrap.split {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 640px;
+    gap: 45px;
+  }
+  .draft-guide {
+    max-width: 530px;
+    margin: auto;
+  }
+  #minuta .draft-intro h2 {
+    font-size: clamp(45px, 8vw, 61px);
+  }
+  #minuta .paper {
+    padding: 22px;
+  }
+}
+@media (max-width: 540px) {
+  #minuta .wrap.split {
+    width: 90%;
+    gap: 36px;
+  }
+  #minuta .draft-intro p {
+    font-size: 16px;
+    margin: 14px auto 8px;
+  }
+  .draft-navigation {
+    gap: 6px;
+    grid-template-columns: 44px minmax(0, 1fr) 44px;
+    margin: 6px auto 16px;
+  }
+  #minuta .draft-navigation button {
+    width: 44px;
+    height: 44px;
+  }
+  :is(.draft-advice, .draft-inactive) {
+    font-size: 14px;
+  }
+  :is(.draft-advice, .draft-inactive) strong {
+    font-size: 15px;
+  }
+  .draft-stage {
+    aspect-ratio: 1.45;
+  }
+  #minuta .sheetbar {
+    gap: 8px;
+    padding: 12px;
+  }
+  #minuta .sheetbar strong {
+    font-size: 15px;
+  }
+  #minuta .sheetbar div span {
+    font-size: 11px;
+  }
+  #minuta .draft-icon {
+    width: 33px;
+    height: 37px;
+    border-radius: 10px;
+  }
+  #minuta .draft-icon svg {
+    width: 18px;
+    height: 18px;
+  }
+  #minuta .writing-replay {
+    padding: 0 10px;
+    gap: 6px;
+    font-size: 12px;
+  }
+  #minuta .paper {
+    padding: 12px 8px;
+    line-height: 1.48;
+  }
+  .draft-source {
+    padding-inline: 16px;
+  }
+  #minuta .draft-source a {
+    font-size: 13px;
+    gap: 6px;
+  }
+}
+@media (max-width: 380px) {
+  #minuta .draft-icon,
+  .draft-source span {
+    display: none;
+  }
+  #minuta .draft-intro h2 {
+    font-size: 42px;
+  }
+}
+
+.draft-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.draft-jump {
+  display: none;
+  color: #1247a7;
+  padding: 0 5px;
+}
+@media (max-width: 960px) {
+  .draft-jump {
+    display: inline-flex;
+  }
+  #minuta .draft-intro .cta {
+    padding: 0 16px;
+    gap: 7px;
+    font-size: 14px;
+  }
+}
+@media (max-width: 540px) {
+  .draft-actions {
+    gap: 8px;
+  }
+  .draft-jump {
+    font-size: 13px;
+    gap: 5px;
+  }
+  :is(.draft-advice, .draft-inactive) > span {
+    min-height: 4.14em;
+  }
+}
+@media (max-width: 360px) {
+  #minuta .draft-intro .cta {
+    padding: 0 12px;
+    font-size: 13px;
+  }
+  :is(.draft-advice, .draft-inactive) > span {
+    min-height: 4.14em;
+  }
+  :is(.draft-advice, .draft-inactive) strong {
+    font-size: 14px;
+  }
+}
