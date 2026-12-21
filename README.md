@@ -35,11 +35,11 @@ Veja onde conferir as fontes de uma resposta e como levar uma minuta do editor p
 </p>
 
 <p align="center">
-  <a href="https://github.com/vknxt/atlas/raw/refs/heads/main/docs/videos/chat.mp4"><strong>↓ Da pergunta às fontes</strong></a>
+  <a href="https://github.com/vknxt/atlas/raw/refs/heads/main/docs/videos/chat.mp4"><strong>↓ Chat e fontes</strong></a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="https://github.com/vknxt/atlas/raw/refs/heads/main/docs/videos/minuta.mp4"><strong>↓ Da minuta ao Word</strong></a>
+  <a href="https://github.com/vknxt/atlas/raw/refs/heads/main/docs/videos/minuta.mp4"><strong>↓ Minuta em Word</strong></a>
   <br>
-  <sub>Dois vídeos sem áudio em MP4 · Full HD · 7,2 segundos cada</sub>
+  <sub>MP4 sem áudio · Full HD · 7,2 s por vídeo</sub>
 </p>
 
 ### Experimente no navegador
